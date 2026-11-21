@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲描 3.0</title>
+<style>
+:root{
+  --bg:#14121A; --card:#221F2C; --card2:#2C2838; --line:#3B3649;
+  --lime:#C8FF3A; --ink:#EFE9DC; --mute:#A39DB3;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;cursor:default;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
+
+/* ambient background */
+.waves{position:absolute;left:0;bottom:0;width:3840px;height:420px;opacity:.16;animation:drift 38s linear infinite;pointer-events:none}
+.waves path{fill:none;stroke:var(--lime);stroke-width:1.2}
+@keyframes drift{to{transform:translateX(-1920px)}}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 600px at 78% 12%,rgba(200,255,58,.06),transparent 70%),radial-gradient(1100px 700px at 10% 100%,rgba(90,80,160,.16),transparent 70%);pointer-events:none}
+
+/* slides */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.tag{position:absolute;left:0;top:60px;height:36px;min-width:368px;padding:0 28px 0 86px;background:#B3E534;color:#14121A;font-weight:700;font-size:23px;line-height:36px;letter-spacing:.04em;white-space:nowrap}
+.title{position:absolute;left:86px;right:86px;top:118px;font-size:59px;font-weight:500;line-height:1.25;letter-spacing:.01em}
+.body{position:absolute;left:86px;right:86px;top:250px;bottom:90px}
+.lime{color:var(--lime)}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+
+/* reveal animations: delay comes from --d, set by script in DOM order */
+[data-a]{opacity:0}
+.active [data-a]{animation:a-up .7s var(--ease) var(--d,0ms) both}
+.active [data-a=fade]{animation-name:a-fade;animation-duration:.9s}
+.active [data-a=blur]{animation-name:a-blur;animation-duration:1s}
+.active [data-a=pop]{animation-name:a-pop}
+.active [data-a=wipe]{animation-name:a-wipe;animation-duration:.6s}
+.active [data-a=draw]{animation-name:a-draw;animation-duration:1.3s;animation-timing-function:ease-in-out}
+[data-a=draw]{stroke-dasharray:1;stroke-dashoffset:1}
+@keyframes a-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes a-fade{from{opacity:0}to{opacity:1}}
+@keyframes a-blur{from{opacity:0;filter:blur(20px)}to{opacity:1;filter:blur(0)}}
+@keyframes a-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes a-wipe{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes a-draw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+
+/* flowing connector */
+.conn{flex:0 0 auto;width:64px;height:14px;position:relative;align-self:center}
+.conn::before{content:"";position:absolute;left:0;right:11px;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--lime) 0 8px,transparent 8px 14px);animation:march .7s linear infinite}
+.conn::after{content:"";position:absolute;right:0;top:1px;border:6px solid transparent;border-left:11px solid var(--lime);border-right:0}
+@keyframes march{to{background-position:14px 0}}
+
+/* 1 cover */
+.cover .date{position:absolute;right:108px;top:108px;font-size:28px;font-weight:700}
+.cover .who{position:absolute;left:103px;bottom:100px;font-size:28px;font-weight:700}
+.cover .course{position:absolute;right:108px;bottom:100px;font-size:28px;font-weight:700}
+.cover .main{position:absolute;left:500px;top:320px}
+.cover h1{font-size:160px;line-height:.98;font-weight:800;letter-spacing:-.01em;font-family:"Helvetica Neue","Arial Black",Arial,sans-serif}
+.cover h1 span{display:inline-block}
+.cover .zh{margin-top:26px;font-size:107px;font-weight:700;color:var(--lime);line-height:1.1}
+.cover .rule{width:120px;height:6px;background:var(--lime);margin-bottom:34px}
+
+/* 2 agenda */
+.agenda{position:absolute;left:86px;right:86px;top:50%;transform:translateY(-50%);display:flex;align-items:stretch;justify-content:space-between}
+.agenda .node{width:300px;min-height:320px;padding:38px 30px;border-radius:22px;background:var(--card2);border:1px solid var(--line)}
+.agenda .node:nth-of-type(even){background:var(--card)}
+.agenda .node h3{font-size:37px;font-weight:700;color:var(--lime);margin-bottom:52px;white-space:nowrap}
+.agenda .node p{font-size:28px;line-height:1.5}
+.agenda .conn{width:54px}
+
+/* 3 spectrum */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.strip div{aspect-ratio:360/304;background-image:url(img/scale.jpg);background-size:300% 200%;border-radius:8px}
+.spec{margin-top:54px}
+.spec .labels{display:flex;justify-content:space-between;padding:0 40px;font-size:36px;font-weight:700;margin-bottom:14px}
+.pill{height:104px;border-radius:999px;border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#F73736,#CFF2FD) border-box}
+.spec .ends{display:flex;justify-content:space-between;padding:0 40px;font-size:46px;margin-top:-84px;line-height:64px}
+
+/* 4 concept */
+.concept .sub{font-size:34px;color:var(--lime);margin-bottom:44px;font-weight:500}
+.concept .row{display:grid;grid-template-columns:170px 1fr;gap:0;padding:34px 0;border-top:1px solid var(--line)}
+.concept .row h4{font-size:36px;font-weight:700;color:var(--lime)}
+.concept .row p{font-size:32px;line-height:1.6}
+
+/* 5 table */
+.tbl{display:flex;flex-direction:column;gap:16px}
+.tbl .r{display:grid;grid-template-columns:446px 1fr;gap:16px}
+.tbl .k{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:22px 36px;font-size:28px;font-weight:700;color:var(--lime);display:flex;align-items:center}
+.tbl .v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 36px;font-size:28px;line-height:1.55}
+.tbl .v p+p{margin-top:6px}
+
+/* 6 aphantasia */
+.def{font-size:32px;margin-bottom:26px}
+.tl{position:relative;padding-left:34px;margin-bottom:40px}
+.tl::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tl li{list-style:none;position:relative;font-size:30px;line-height:1.5;padding:5px 0;color:var(--ink)}
+.tl li::before{content:"";position:absolute;left:-34px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px rgba(200,255,58,.6)}
+.tl b{color:var(--lime);font-weight:700}
+.stats{display:grid;gap:30px}
+.stats.c3{grid-template-columns:repeat(3,1fr)}
+.stats.c4{grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 36px 34px;border-radius:20px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.stat .note{white-space:normal}
+.stat .big{font-size:100px;font-weight:800;color:var(--lime);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:36px;font-weight:700;margin-left:14px}
+.stat .note{font-size:28px;line-height:1.5;color:var(--ink);margin-top:14px}
+.stats.c4 .stat{padding:34px 40px 40px;min-height:360px}
+.stats.c4 .big{font-size:80px;line-height:1.3;display:block}
+.stats.c4 .lbl{font-size:32px;margin:6px 0 20px;display:block}
+.stats.c4 .note{color:var(--mute)}
+
+/* 7 pivot */
+.pivot{display:flex;align-items:stretch;margin-top:150px}
+.pivot .box{flex:1;padding:36px 44px 44px;border-radius:22px;background:var(--card);border:1px solid var(--line);min-height:320px}
+.pivot .box h3{font-size:40px;font-weight:700;margin-bottom:26px;color:var(--mute)}
+.pivot .box p{font-size:36px;line-height:1.55}
+.pivot .now{border:2px solid var(--lime);box-shadow:0 0 60px rgba(200,255,58,.12)}
+.pivot .now h3{color:var(--lime)}
+.pivot .now p{font-weight:700}
+.pivot .conn{width:190px;margin:0 22px}
+
+/* 9 */
+.q h4{font-size:32px;font-weight:700;color:var(--lime);margin-bottom:8px}
+.q p{font-size:32px}
+.q{margin-bottom:76px}
+
+/* 11 steps */
+.steps{display:flex;align-items:stretch;margin-top:60px}
+.step{flex:1;padding:36px 30px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:396px}
+.step .n{width:72px;height:72px;border-radius:50%;background:var(--lime);color:#14121A;font-size:32px;font-weight:800;display:grid;place-items:center;margin-bottom:30px}
+.step h3{font-size:44px;font-weight:700;margin-bottom:22px}
+.step p{font-size:28px;line-height:1.45;color:var(--mute)}
+.step p+p{margin-top:16px}
+.steps .conn{width:44px;margin:0 4px}
+.score{margin-top:44px;padding-left:50px}
+.score h4{font-size:30px;font-weight:700;color:var(--lime);margin-bottom:8px}
+.score p{font-size:28px;line-height:1.5}
+
+/* 12 / 14 photos */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:66px}
+.photos figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.photos figcaption{margin-top:18px}
+.photos h3{font-size:40px;font-weight:700}
+.photos p{font-size:28px;color:var(--mute);margin-top:6px}
+.photos.small{gap:120px;padding:0 60px}
+.photos.small p{color:var(--ink);margin-top:8px}
+.photos.small p.d{color:var(--lime)}
+
+/* 15 list */
+.memo{display:flex;align-items:flex-start;margin-top:66px}
+.memo .col{flex:0 0 auto}
+.memo .cap{font-size:28px;color:var(--mute);margin-top:16px}
+.memo img{width:490px;height:490px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.memo .list{width:490px;height:490px;padding:26px 44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.memo .list div{font-size:36px;line-height:1.3}
+.memo .list i{font-style:normal;color:var(--lime);margin-right:28px}
+.memo .say{width:537px;height:490px;padding:32px 44px;border-radius:14px;background:var(--card2);border:1px solid var(--line);margin-left:72px}
+.memo .say h3{font-size:36px;font-weight:700;color:var(--lime);margin-bottom:34px}
+.memo .say p{font-size:32px;line-height:1.5;padding:14px 0 14px 22px;border-left:3px solid var(--lime);margin-bottom:22px}
+.memo .conn{width:100px;margin:238px 14px 0;align-self:flex-start}
+
+/* 21 form */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:-10px}
+.flow .f{position:relative;padding-right:60px}
+.flow .f .num{font-size:88px;font-weight:800;color:var(--lime);line-height:1.15}
+.flow .f p{font-size:28px;line-height:1.5;margin-top:6px}
+.flow .f .conn{position:absolute;left:230px;top:44px;width:150px}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:66px;margin-top:40px}
+.panels svg{width:100%;display:block;border-radius:10px}
+.panels p{font-size:25px;color:var(--mute);text-align:center;margin-top:12px}
+.laser{filter:drop-shadow(0 0 6px #7CFF00) drop-shadow(0 0 14px #7CFF00)}
+
+/* 25 self review */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
+.rev{padding:40px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:320px}
+.rev h3{font-size:40px;font-weight:700;display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.rev h3::before{content:"";width:40px;height:40px;border-radius:8px;background:var(--lime);flex:0 0 auto}
+.rev p{font-size:28px;line-height:1.55}
+.rev p+p{margin-top:10px}
+
+/* 26 thanks */
+.thanks{position:absolute;inset:0;display:grid;place-items:center}
+.thanks h1{font-size:150px;font-weight:800;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.thanks h1 span{display:inline-block}
+
+/* chrome */
+#bar{position:absolute;left:0;bottom:0;height:4px;background:var(--lime);width:0;transition:width .4s ease}
+#num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
+@keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.waves,.conn::before{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow"></div>
+  <svg class="waves" viewBox="0 0 3840 420" preserveAspectRatio="none">
+    <path d="M0 210 C 320 110 640 310 960 210 S 1600 110 1920 210 S 2560 310 2880 210 S 3520 110 3840 210"/>
+    <path d="M0 270 C 320 200 640 350 960 270 S 1600 190 1920 270 S 2560 350 2880 270 S 3520 190 3840 270"/>
+    <path d="M0 330 C 320 290 640 380 960 330 S 1600 280 1920 330 S 2560 380 2880 330 S 3520 280 3840 330"/>
+  </svg>
+
+  <!-- 1 -->
+  <section class="slide cover">
+    <div class="date" data-a="fade">Nov. 23 2026</div>
+    <div class="main">
+      <div class="rule" data-a="wipe"></div>
+      <h1><div data-split>BLIND</div><div data-split>DESCRIPTION</div></h1>
+      <div class="zh" data-a="up">盲描 3.0</div>
+    </div>
+    <div class="who" data-a="fade">碩一甲組 林耘安</div>
+    <div class="course" data-a="fade">實驗媒體藝術與設計</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="agenda">
+      <div class="node" data-a="pop"><h3>起源</h3><p>回想一張圖…</p><p>作品動機與意圖</p></div>
+      <div class="conn" data-a="wipe"></div>
+      <div class="node" data-a="pop"><h3>關於心盲</h3><p>A-phantasia</p></div>
+      <div class="conn" data-a="wipe"></div>
+      <div class="node" data-a="pop"><h3>PIVOT</h3><p>從「把數據做準」轉向「讓人感知」</p></div>
+      <div class="conn" data-a="wipe"></div>
+      <div class="node" data-a="pop"><h3>重要心盲實驗</h3><p>Brain Bridge Lab 用畫圖量化心盲 (2021)</p></div>
+      <div class="conn" data-a="wipe"></div>
+      <div class="node" data-a="pop"><h3>作品形式</h3><p>呈現方式與邏輯</p></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">00　起源</div>
+    <h2 class="title" data-a="up">回想一張圖…</h2>
+    <div class="body">
+      <div class="strip">
+        <div data-a="blur" data-gap="1" style="background-position:0 0"></div>
+        <div data-a="blur" data-w="2" style="background-position:50% 0"></div>
+        <div data-a="blur" data-w="2" style="background-position:100% 0"></div>
+        <div data-a="blur" data-w="2" style="background-position:0 100%"></div>
+        <div data-a="blur" data-w="2" style="background-position:50% 100%"></div>
+        <div data-a="blur" data-w="2" style="background-position:100% 100%"></div>
+      </div>
+      <div class="spec">
+        <div class="labels"><span data-a="up">心盲者 </span><span data-a="up" data-gap="3">有心像者</span></div>
+        <div class="pill" data-a="wipe" data-gap="-5" style="animation-duration:1.6s"></div>
+        <div class="ends"><span data-a="fade" data-gap="-1">全黑</span><span data-a="fade" data-gap="3">腦中出現畫面</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide concept">
+    <div class="tag" data-a="wipe">00　起源</div>
+    <h2 class="title" data-a="up">作品構想</h2>
+    <div class="body" style="top:290px">
+      <div class="sub" data-a="up">Blind Description 盲描</div>
+      <div class="row" data-a="up" data-w="2">
+        <h4>Motive</h4>
+        <p>因為一位心盲的朋友在聊天時反問：「所以你腦中有畫面？」讓我意識到，<br>個人習以為常的感官習慣，未必是他人共有的經驗，並且雙方都以自身經驗為預設，鮮少察覺彼此的差異，<br>並因此開始閱讀心盲相關研究。</p>
+      </div>
+      <div class="row" data-a="up">
+        <h4>Intention</h4>
+        <p>我想透過這個作品，探索心盲症在認知科學領域之外的呈現方式。以 2021 年 Brain Bridge Lab 的研究為靈感，在一個真實尺度的生活角落裡，讓觀眾先察覺自己腦中的畫面，再面對它的退場，使「我們習以為常的感官並非人人共有」成為可被感知的體驗。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　PIVOT</div>
+    <div class="body" style="top:150px">
+      <div class="tbl">
+        <div class="r"><div class="k" data-a="up">Physical Properties</div><div class="v" data-a="up" data-w="2"><p>1:1 的生活角落、環境燈與投影：觀眾站在真實尺度的空間裡</p><p>綠光雷射筆只能指出位置，畫不出影像；關燈後，投影的線條是唯一光源</p></div></div>
+        <div class="r"><div class="k" data-a="up">Inherent Messages</div><div class="v" data-a="up" data-w="2"><p>參與者講過、指過的東西，熄燈後不一定留得下來。</p><p>（留下的是場景的骨架；周邊的、裝飾的，傾向為心像者較容易記得）</p></div></div>
+        <div class="r"><div class="k" data-a="up">Creative Possibilities</div><div class="v" data-a="up" data-w="2"><p>掃描場景並投影在實際場景的位置，環境燈亮時，投影畫面很淡，參與者拿雷射筆邊指邊介紹每個物件、描繪它的輪廓；系統記下路徑。</p><p>接著熄燈、投影畫面變清晰，出現一行字「所以你腦中有畫面？」，接著播放心盲者自述，同時剛剛畫的路徑亮起（和事先讀取的場景輪廓交集部分才呈現以避免太凌亂），同時只有符合心盲者設定的輪廓才會出現</p></div></div>
+        <div class="r"><div class="k" data-a="up">Story / Narrative</div><div class="v" data-a="up"><p>2015 年才被命名的心盲症，研究幾乎都來自認知科學領域。作品起於朋友的一句反問：「所以你腦中有畫面？」我把這個問題交還給觀眾，讓他們在黑暗裡先察覺自己的心像，再想像它不存在的樣子。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">01　關於心盲</div>
+    <h2 class="title" data-a="up">A-phantasia</h2>
+    <div class="body" style="top:232px">
+      <p class="def" data-a="up">指一個人無法在腦中形成自發性的視覺心像（Visual Mental Imagery）</p>
+      <ul class="tl">
+        <li data-a="up" data-w="1.5"><b>2010 年</b>：神經科學教授 Adam Zeman 發表個案報告，講述一位 65 歲男性在心臟血管手術後失去了心像</li>
+        <li data-a="up" data-w="1.5"><b>2010 年</b>：作家 Carl Zimmer 在《Discover》雜誌報導此個案，隨後二十多位讀者主動聯絡作者，說明自己從出生即是如此</li>
+        <li data-a="up" data-w="2"><b>2015 年 6 月</b>：論文 Lives without imagery – congenital aphantasia 正式發表（ 依亞里斯多德的 phantasia 命名 ）</li>
+      </ul>
+      <div class="stats c3">
+        <div class="stat" data-a="pop" data-w="1.5"><span class="big" data-count="2015" data-plain>2015</span><span class="lbl">年命名</span></div>
+        <div class="stat" data-a="pop" data-w="1.5"><span class="big">1–4%</span><span class="lbl">人有此現象</span></div>
+        <div class="stat" data-a="pop"><span class="big">知道</span><span class="lbl">但看不到</span><p class="note">答得出「你家有幾扇窗」是靠知識填補而不是畫面</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">02　PIVOT</div>
+    <h2 class="title" data-a="up" style="top:150px">從「把數據做準」轉向「讓人感知」</h2>
+    <div class="body">
+      <div class="pivot">
+        <div class="box" data-a="up" data-w="2.5"><h3>上一版</h3><p>以 2021 年的研究為資料基礎，<br>把統計結果做成 1:50 劇場模型</p></div>
+        <div class="conn" data-a="wipe" data-w="2.5" style="animation-duration:.9s"></div>
+        <div class="box now" data-a="pop"><h3>這一版</h3><p>論文退為靈感；用 1:1 的生活角落、雷射筆與投影，讓觀眾親身經歷「知道，但看不到」</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
+    <div class="body" style="top:262px">
+      <div class="q" data-a="up" data-w="2"><h4>研究問題</h4><p>沒有心像的人，憑記憶畫出一個房間時，留下了什麼、少了什麼？</p></div>
+      <div class="stats c4">
+        <div class="stat" data-a="pop" data-w="1.5"><span class="big" data-count="113">113</span><span class="lbl">位受試者</span><p class="note">心盲 61、對照 52</p></div>
+        <div class="stat" data-a="pop" data-w="1.5"><span class="big" data-count="3">3</span><span class="lbl">張室內照片</span><p class="note">廚房、客廳、臥室</p></div>
+        <div class="stat" data-a="pop" data-w="1.5"><span class="big" data-count="2795">2,795</span><span class="lbl">位線上評分者</span><p class="note">判斷每個物件有沒有畫、畫在哪</p></div>
+        <div class="stat" data-a="pop"><span class="big">全公開</span><span class="lbl">資料與程式</span><p class="note">放在 OSF，可直接取用</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
+    <div class="body">
+      <div class="steps">
+        <div class="step" data-a="pop" data-w="1.4"><div class="n">1</div><h3>看照片</h3><p>各 10 秒（一次看完）</p><p>事先不知道要畫</p></div>
+        <div class="conn" data-a="wipe" data-w="1.4"></div>
+        <div class="step" data-a="pop" data-w="1.4"><div class="n">2</div><h3>憑記憶畫</h3><p>不限時間</p><p>只有鉛筆、橡皮擦、顏色</p></div>
+        <div class="conn" data-a="wipe" data-w="1.4"></div>
+        <div class="step" data-a="pop" data-w="1.4"><div class="n">3</div><h3>辨認</h3><p>隨機提供 6 張圖</p><p>3 張看過、3 張沒看過</p></div>
+        <div class="conn" data-a="wipe" data-w="1.4"></div>
+        <div class="step" data-a="pop" data-w="1.4"><div class="n">4</div><h3>臨摹</h3><p>看著一開始的 3 張照片畫</p><p>確認差別不在畫畫能力</p></div>
+        <div class="conn" data-a="wipe" data-w="1.4"></div>
+        <div class="step" data-a="pop" data-w="2"><div class="n">5</div><h3>問卷</h3><p>VVIQ、OSIQ</p><p>量心像鮮明度</p></div>
+      </div>
+      <div class="score" data-a="up"><h4>評分方式</h4><p>每張照片的物件都先標好輪廓。線上評分者逐一判斷：這個物件有沒有被畫出來、畫在哪、畫多大、有沒有畫出照片裡沒有的東西。</p></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <h2 class="title" data-a="up">三張照片</h2>
+    <div class="body" style="top:240px">
+      <div class="photos">
+        <figure data-a="blur" data-w="2.5"><img src="img/kitchen.jpg" alt="廚房"><figcaption><h3>廚房</h3><p>約 44 個標註物件</p></figcaption></figure>
+        <figure data-a="blur" data-w="2.5"><img src="img/living.jpg" alt="客廳"><figcaption><h3>客廳</h3><p>約 29 個標註物件</p></figcaption></figure>
+        <figure data-a="blur"><img src="img/bedroom.jpg" alt="臥室"><figcaption><h3>臥室</h3><p>約 30 個標註物件</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <h2 class="title" data-a="up">每一景被記得的物件</h2>
+    <div class="body" style="top:226px">
+      <div class="photos small">
+        <figure><img data-a="blur" data-w="2" src="img/kitchen-map.jpg" alt="廚房"><figcaption><h3 data-a="up">廚房</h3><p data-a="up">主角：桌子 93%、雕像 70%</p><p class="d" data-a="up" data-w="2">差最多：窗簾 15% 對 37%</p></figcaption></figure>
+        <figure><img data-a="blur" data-w="2" src="img/living-map.jpg" alt="客廳"><figcaption><h3 data-a="up">客廳</h3><p data-a="up">主角：壁爐 78%</p><p class="d" data-a="up" data-w="2">差最多：鏡子 45% 對 76%</p></figcaption></figure>
+        <figure><img data-a="blur" data-w="2" src="img/bedroom-map.jpg" alt="臥室"><figcaption><h3 data-a="up">臥室</h3><p data-a="up">主角：床 97%、床柱 60%</p><p class="d" data-a="up">差最多：盆栽 16% 對 41%</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <h2 class="title" data-a="up">心盲者把畫面存成一張清單</h2>
+    <div class="body">
+      <div class="memo">
+        <div class="col" data-a="blur" data-w="3"><img src="img/bedroom.jpg" alt="臥室"><p class="cap">看到的照片</p></div>
+        <div class="conn" data-a="wipe" data-w="2"></div>
+        <div class="col">
+          <div class="list" data-a="fade">
+            <div data-a="up" data-w="1.5"><i>—</i>床</div>
+            <div data-a="up" data-w="1.5"><i>—</i>四根柱子</div>
+            <div data-a="up" data-w="1.5"><i>—</i>兩幅畫</div>
+            <div data-a="up" data-w="1.5"><i>—</i>盆栽</div>
+            <div data-a="up" data-w="1.5"><i>—</i>長凳</div>
+            <div data-a="up" data-w="1.5"><i>—</i>地毯</div>
+          </div>
+          <p class="cap" data-a="fade">記下來的東西</p>
+        </div>
+        <div class="col">
+          <div class="say" data-a="up" data-w="2"><h3>受試者的自述</h3><p>把看到的東西存成文字</p><p>記的是物件清單，不是畫面</p><p>先對自己描述，再照描述畫</p></div>
+          <p class="cap" data-a="fade" style="margin-left:72px">轉述自論文中的受試者回饋</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">05　作品形式</div>
+    <h2 class="title" data-a="up">講過的不一定留下：熄燈後只剩場景的骨架</h2>
+    <div class="body" style="top:226px">
+      <div class="flow">
+        <div class="f" data-a="up" data-w="1.5"><div class="num">01</div><div class="conn"></div><p>暖光下我問「這裡有什麼？」參與者拿雷射筆邊指邊介紹</p></div>
+        <div class="f" data-a="up" data-w="1.5"><div class="num">02</div><div class="conn"></div><p>純黑十秒後，出現一行字：「所以你腦中有畫面？」</p></div>
+        <div class="f" data-a="up" data-w="1.5"><div class="num">03</div><div class="conn"></div><p>播放心盲者自述音檔</p></div>
+        <div class="f" data-a="up" data-w="2"><div class="num">04</div><p>他指過的每個地方都亮起，包含窗簾、披肩</p></div>
+      </div>
+      <div class="panels">
+        <div data-a="fade" data-w="6">
+          <svg viewBox="0 0 537.6 336">
+            <rect width="537.6" height="336" fill="#E9DFC8"/>
+            <ellipse cx="268.8" cy="290.4" rx="182.4" ry="26.4" fill="#B9A98C"/>
+            <rect x="192" y="28.8" width="105.6" height="67.2" fill="#fff"/>
+            <rect x="144" y="110.4" width="192" height="86.4" rx="14" fill="#B5A283"/>
+            <rect x="124.8" y="177.6" width="230.4" height="100.8" rx="16" fill="#C9B79A"/>
+            <rect x="430.1" y="124.8" width="4.8" height="163.2" fill="#6B5B45"/>
+            <path d="M409 67.2h46l15.4 57.6h-76.8z" fill="#F6E7B0"/>
+            <ellipse cx="432" cy="289" rx="24" ry="5.8" fill="#6B5B45"/>
+            <circle r="4.5" fill="#B6FF2E" class="laser">
+              <animateMotion dur="9s" repeatCount="indefinite" path="M192 29H298V96H192V29L144 112H336V196H355V278H125V178H144V112L394 125L409 67H455L470 125H432V288L451 290A182 26 0 1 1 87 290A182 26 0 1 1 451 290L192 29"/>
+            </circle>
+          </svg>
+          <p>開燈：邊指邊介紹</p>
+        </div>
+        <div data-a="fade" data-w="2">
+          <svg viewBox="0 0 537.6 336">
+            <rect x=".5" y=".5" width="536.6" height="335" fill="#000" stroke="#4A4658"/>
+            <text data-a="blur" data-gap="6" data-w="5" x="268.8" y="177" text-anchor="middle" fill="#F5EBD0" font-size="27" style="animation-duration:1.6s">所以你腦中有畫面？</text>
+          </svg>
+          <p>熄燈：純黑十秒，然後一行字</p>
+        </div>
+        <div data-a="fade" data-w="2">
+          <svg viewBox="0 0 537.6 336" fill="none" stroke="#F5EBD0" stroke-width="2">
+            <rect x=".5" y=".5" width="536.6" height="335" fill="#000" stroke="#4A4658" stroke-width="1"/>
+            <rect data-a="draw" data-w="3" pathLength="1" x="192" y="28.8" width="105.6" height="67.2"/>
+            <rect data-a="draw" data-w="3" pathLength="1" x="144" y="110.4" width="192" height="86.4" rx="14"/>
+            <rect data-a="draw" data-w="3" pathLength="1" x="124.8" y="177.6" width="230.4" height="100.8" rx="16"/>
+            <ellipse data-a="draw" pathLength="1" cx="268.8" cy="290.4" rx="182.4" ry="26.4"/>
+          </svg>
+          <p>音檔播放，同時輪廓亮起</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">06　自我評估</div>
+    <h2 class="title" data-a="up">原創性、可行性、實驗性、技術突破性</h2>
+    <div class="body">
+      <div class="grid2">
+        <div class="rev" data-a="pop" data-w="2"><h3>原創性</h3><p>查到的心盲作品多以數據資料來呈現，這件作品是讓心像者先察覺自己的心像，再面對它的退場。</p></div>
+        <div class="rev" data-a="pop" data-w="2"><h3>可行性</h3><p>TouchDesigner 原型已建好，待實測。目前擔憂：</p><p>投影機光線掌握、參與者的路徑是否可以對到TD描繪的輪廓</p></div>
+        <div class="rev" data-a="pop" data-w="2"><h3>實驗性</h3><p>測試如何把認知科學的概念變成身體的感受。</p></div>
+        <div class="rev" data-a="pop"><h3>技術突破性</h3><p>沒有新技術（追蹤雷射點、邊緣偵測、投影疊回實物等都是既有做法）</p><p>新的用法：把比劃的路徑當遮罩，只讓講到的物件輪廓顯現。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 -->
+  <section class="slide">
+    <div class="thanks"><h1 data-split>Thank you</h1></div>
+  </section>
+
+  <div id="hint">← → 換頁　F 全螢幕</div>
+  <div id="num"></div>
+  <div id="bar"></div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var num=document.getElementById('num'), bar=document.getElementById('bar');
+  var STEP=170, BASE=150, cur=-1, timers=[];
+
+  function fit(){
+    var s=Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  addEventListener('resize',fit); fit();
+
+  // split headline text into letters that come into focus one by one
+  [].forEach.call(document.querySelectorAll('[data-split]'),function(el){
+    var t=el.textContent; el.textContent='';
+    Array.from(t).forEach(function(ch){
+      var s=document.createElement('span');
+      s.textContent=ch===' '?' ':ch;
+      s.dataset.a='blur'; s.dataset.w='.4';
+      el.appendChild(s);
+    });
+  });
+
+  // reveal order = DOM order; data-w is how long an element "holds" before the next one, data-gap shifts it
+  slides.forEach(function(sl){
+    var t=0;
+    [].forEach.call(sl.querySelectorAll('[data-a]'),function(el){
+      t+=parseFloat(el.dataset.gap||0);
+      el.style.setProperty('--d',Math.round(BASE+t*STEP)+'ms');
+      el.dataset.d=Math.round(BASE+t*STEP);
+      t+=parseFloat(el.dataset.w||1);
+    });
+  });
+
+  function countUp(el,delay){
+    var target=+el.dataset.count, plain=el.hasAttribute('data-plain'), from=plain?target-40:0;
+    function fmt(v){return plain?String(v):v.toLocaleString('en-US')}
+    el.textContent=fmt(from);
+    timers.push(setTimeout(function(){
+      var t0=performance.now(), dur=1100;
+      (function tick(now){
+        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+        el.textContent=fmt(Math.round(from+(target-from)*e));
+        if(p<1) requestAnimationFrame(tick);
+      })(t0);
+    },delay));
+  }
+
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    if(n===cur) return;
+    cur=n;
+    timers.forEach(clearTimeout); timers=[];
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n)});
+    [].forEach.call(slides[n].querySelectorAll('[data-count]'),function(el){
+      var host=el.closest('[data-a]');
+      countUp(el, host?+host.dataset.d:0);
+    });
+    num.textContent=('0'+(n+1)).slice(-2)+' / '+slides.length;
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+  }
+
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){show(0)}
+    else if(k==='End'){show(slides.length-1)}
+    else if(k==='f'||k==='F'){
+      if(document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener('click',function(e){ show(cur+(e.clientX<innerWidth*0.25?-1:1)) });
+  addEventListener('hashchange',function(){ show((parseInt(location.hash.slice(1),10)||1)-1) });
+
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
