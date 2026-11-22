@@ -669,7 +669,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     ];
     var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
     function draw(ms){
-      var t=ms/1000;
+      var t=ms/2000;
       for(var i=0;i<3;i++){
         var r=ropes[i], d='';
         for(var x=0;x<=1920;x+=16){
