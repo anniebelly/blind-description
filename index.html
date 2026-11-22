@@ -48,9 +48,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 
 /* flowing connector */
 .conn{flex:0 0 auto;width:64px;height:14px;position:relative;align-self:center}
-.conn::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:rgba(200,255,58,.32)}
-.conn::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(200,255,58,.9);animation:ball 1.6s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes ball{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.conn::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;background:repeating-linear-gradient(90deg,rgba(200,255,58,.55) 0 9px,transparent 9px 17px)}
+.conn .cf{position:absolute;left:0;top:5px;height:4px;width:0;border-radius:2px;background:var(--lime)}
+.conn .cb{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(200,255,58,.9);opacity:0}
 
 /* 1 cover */
 .cover .date{position:absolute;right:108px;top:108px;font-size:28px;font-weight:700}
@@ -160,7 +160,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .memo .col{flex:0 0 auto}
 .memo .cap{font-size:28px;color:var(--mute);margin-top:16px}
 .memo img{width:490px;height:490px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
-.memo .list{width:490px;height:490px;padding:26px 44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.memo .list{width:490px;height:490px;padding:26px 44px;border-radius:14px;background:transparent;border:2px solid var(--lime);display:flex;flex-direction:column;justify-content:space-between}
 .memo .list div{font-size:36px;line-height:1.3}
 .memo .list i{font-style:normal;color:var(--lime);margin-right:28px}
 .memo .say{width:537px;height:490px;padding:32px 44px;border-radius:14px;background:var(--card2);border:1px solid var(--line);margin-left:72px}
@@ -184,6 +184,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .setbox{border-radius:12px;overflow:hidden;border:1px solid #4A4658;background:#000}
 .setup{display:block;width:100%}
 .setups figcaption{font-size:26px;margin-top:12px}
+.setups figure.late{opacity:0;transition:opacity .9s ease}
+[data-step="2"] .setups figure.late{opacity:1}
 .setups figcaption b{color:var(--lime);margin-right:14px}
 .setup .ov-on{opacity:.36}.setup .ov-off{opacity:0}
 .setup.off .ov-on{opacity:0}.setup.off .ov-off{opacity:.87}
@@ -193,7 +195,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .setup.off .lampglow{opacity:0}
 .setup .mk circle{fill:#C8FF3A;stroke:#14121A;stroke-width:4}
 .setup .mk text{font-size:44px;font-weight:800;fill:#14121A;text-anchor:middle}
-.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 34px;list-style:none;margin-top:16px;font-size:24px;line-height:1.35}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 34px;list-style:none;margin:0 0 20px;font-size:24px;line-height:1.35}
 .legend li{display:flex;gap:12px;align-items:center}
 .legend li b{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#14121A;display:grid;place-items:center;font-size:20px;font-weight:800}
 
@@ -257,7 +259,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 #hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
 @keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.conn::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -265,7 +267,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   <div class="glow"></div>
   <svg class="waves" viewBox="0 0 1920 620" preserveAspectRatio="none"><path/><path/><path/></svg>
 
-  <section class="slide cover">
+  <section class="slide cover" data-together>
     <div class="date" data-a="fade">Nov. 23 2026</div>
     <div class="main">
       <div class="rule" data-a="wipe"></div>
@@ -372,7 +374,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="tag" data-a="wipe">02　重要心盲實驗</div>
     <h2 class="title" data-a="up">三張照片</h2>
     <div class="body" style="top:240px">
-      <div class="photos">
+      <div class="photos" data-sync>
         <figure data-a="blur" data-w="2.5"><img src="img/kitchen.jpg" alt="廚房"><figcaption><h3>廚房</h3><p>約 44 個標註物件</p></figcaption></figure>
         <figure data-a="blur" data-w="2.5"><img src="img/living.jpg" alt="客廳"><figcaption><h3>客廳</h3><p>約 29 個標註物件</p></figcaption></figure>
         <figure data-a="blur"><img src="img/bedroom.jpg" alt="臥室"><figcaption><h3>臥室</h3><p>約 30 個標註物件</p></figcaption></figure>
@@ -403,7 +405,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="tag" data-a="wipe">02　重要心盲實驗</div>
     <h2 class="title" data-a="up">結果：每一景被記得的物件</h2>
     <div class="body" style="top:226px">
-      <div class="photos small">
+      <div class="photos small" data-sync>
         <figure><img data-a="blur" data-w="2" src="img/kitchen-map.jpg" alt="廚房"><figcaption><h3 data-a="up">廚房</h3><p data-a="up">主角：桌子 93%、雕像 70%</p><p class="d" data-a="up" data-w="2">差最多：窗簾 15% 對 37%</p></figcaption></figure>
         <figure><img data-a="blur" data-w="2" src="img/living-map.jpg" alt="客廳"><figcaption><h3 data-a="up">客廳</h3><p data-a="up">主角：壁爐 78%</p><p class="d" data-a="up" data-w="2">差最多：鏡子 45% 對 76%</p></figcaption></figure>
         <figure><img data-a="blur" data-w="2" src="img/bedroom-map.jpg" alt="臥室"><figcaption><h3 data-a="up">臥室</h3><p data-a="up">主角：床 97%、床柱 60%</p><p class="d" data-a="up">差最多：盆栽 16% 對 41%</p></figcaption></figure>
@@ -453,10 +455,18 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
+  <section class="slide" data-steps="2">
     <div class="tag" data-a="wipe">04　作品形式</div>
     <h2 class="title" data-a="up">Setting：現場環境示意</h2>
     <div class="body" style="top:222px">
+      <ol class="legend" data-a="up">
+        <li><b>1</b>實景：1:1 的生活角落</li>
+        <li><b>2</b>小米 L1 投影機（黑）：把輪廓投回實景</li>
+        <li><b>3</b>iPhone／攝影機：架在投影機旁拍雷射點</li>
+        <li><b>4</b>筆電：TouchDesigner 擷取輪廓、記下路徑</li>
+        <li><b>5</b>受試者：站在光路旁，手持綠光雷射筆</li>
+        <li><b>6</b>環境燈：開燈時介紹，關燈後只剩投影</li>
+      </ol>
       <div class="setups">
         <figure data-a="blur" data-w="3">
           <div class="setbox" id="setA">
@@ -528,19 +538,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
           </div>
           <figcaption><b>燈開著</b>投影淡淡地打在實際景物上</figcaption>
         </figure>
-        <figure data-a="blur" data-w="3">
+        <figure class="late">
           <div class="setbox" id="setB"></div>
           <figcaption><b>關燈後</b>輪廓線亮起</figcaption>
         </figure>
       </div>
-      <ol class="legend" data-a="up">
-        <li><b>1</b>實景：1:1 的生活角落</li>
-        <li><b>2</b>小米 L1 投影機（黑）：把輪廓投回實景</li>
-        <li><b>3</b>iPhone／攝影機：架在投影機旁拍雷射點</li>
-        <li><b>4</b>筆電：TouchDesigner 擷取輪廓、記下路徑</li>
-        <li><b>5</b>受試者：站在光路旁，手持綠光雷射筆</li>
-        <li><b>6</b>環境燈：開燈時介紹，關燈後只剩投影</li>
-      </ol>
     </div>
   </section>
 
@@ -594,7 +596,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
+  <section class="slide" data-together>
     <div class="tag" data-a="wipe">04　作品形式</div>
     <div class="body" style="top:150px">
       <div class="tbl">
@@ -606,7 +608,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
+  <section class="slide" data-together>
     <div class="tag" data-a="wipe">04　作品形式</div>
     <h2 class="title" data-a="up">自我評估</h2>
     <div class="body">
@@ -700,14 +702,50 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 
   // reveal order = DOM order; data-w is how long an element "holds" before the next one, data-gap shifts it
   slides.forEach(function(sl){
-    var t=0;
+    var t=0, all=sl.hasAttribute('data-together'), groups=[];
     [].forEach.call(sl.querySelectorAll('[data-a]'),function(el){
-      t+=parseFloat(el.dataset.gap||0);
-      el.style.setProperty('--d',Math.round(BASE+t*STEP)+'ms');
-      el.dataset.d=Math.round(BASE+t*STEP);
-      t+=parseFloat(el.dataset.w||1);
+      var g=el.closest('[data-sync]'), at;
+      if(all){ at=0; }
+      else if(g){
+        var hit=null; groups.forEach(function(x){ if(x[0]===g) hit=x; });
+        if(hit){ at=hit[1]; } else { at=t; groups.push([g,t]); t+=1; }
+      } else {
+        t+=parseFloat(el.dataset.gap||0); at=t; t+=parseFloat(el.dataset.w||1);
+      }
+      el.style.setProperty('--d',Math.round(BASE+at*STEP)+'ms');
+      el.dataset.d=Math.round(BASE+at*STEP);
     });
   });
+
+  // flow connectors: one ball per slide runs through the connectors in order, left to right;
+  // the line is dashed ahead of the ball and solid behind it, then the whole run starts over
+  var flows=[];
+  slides.forEach(function(sl){
+    var cs=[].slice.call(sl.querySelectorAll('.conn')); if(!cs.length) return;
+    var lead=0;
+    cs.forEach(function(c){ c.innerHTML='<i class="cf"></i><i class="cb"></i>'; lead=Math.max(lead,+c.dataset.d||0); });
+    flows.push({slide:sl,conns:cs,lead:lead+800,t0:null});
+  });
+  var SPEED=60, HOP=250, HOLD=900;
+  (function run(now){
+    flows.forEach(function(f){
+      if(!f.slide.classList.contains('active')){ f.t0=null; return; }
+      if(f.t0===null) f.t0=now+f.lead;
+      var ws=f.conns.map(function(c){return c.offsetWidth}), cycle=HOLD, i;
+      for(i=0;i<ws.length;i++) cycle+=ws[i]/SPEED*1000+(i?HOP:0);
+      var e=now-f.t0; e=e<0?-1:e%cycle;
+      for(i=0;i<ws.length;i++){
+        var dur=ws[i]/SPEED*1000, p, on=false;
+        if(e<0){ p=0; }
+        else if(e>=dur){ p=1; on=(i===ws.length-1); e-=dur+HOP; if(e<0) e=-1; }
+        else { p=e/dur; on=true; e=-1; }
+        f.conns[i].firstChild.style.width=(p*100)+'%';
+        var b=f.conns[i].lastChild;
+        b.style.opacity=on?1:0; b.style.transform='translateX('+(p*(ws[i]-14))+'px)';
+      }
+    });
+    requestAnimationFrame(run);
+  })(performance.now());
 
   function countUp(el,delay){
     var target=+el.dataset.count, plain=el.hasAttribute('data-plain'), from=plain?target-40:0;
