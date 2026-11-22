@@ -1,0 +1,88 @@
+{
+  "aphantasia": {
+    "definition": "無法在腦中形成自發性的視覺心像（Visual Mental Imagery）",
+    "named": 2015,
+    "prevalence": "1–4%",
+    "timeline": [
+      {
+        "year": 2010,
+        "event": "Adam Zeman 發表個案報告：一位 65 歲男性在心臟血管手術後失去心像"
+      },
+      {
+        "year": 2010,
+        "event": "Carl Zimmer 在《Discover》報導此個案，二十多位讀者聯絡作者說自己從出生即是如此"
+      },
+      {
+        "year": 2015,
+        "event": "論文 Lives without imagery – congenital aphantasia 發表，依亞里斯多德的 phantasia 命名"
+      }
+    ]
+  },
+  "brain_bridge_lab_2021": {
+    "question": "沒有心像的人，憑記憶畫出一個房間時，留下了什麼、少了什麼？",
+    "participants": {
+      "total": 113,
+      "aphantasia": 61,
+      "control": 52
+    },
+    "photos": [
+      "廚房",
+      "客廳",
+      "臥室"
+    ],
+    "online_raters": 2795,
+    "data": "資料與程式公開於 OSF",
+    "procedure": [
+      {
+        "step": 1,
+        "name": "看照片",
+        "detail": "各 10 秒，事先不知道要畫"
+      },
+      {
+        "step": 2,
+        "name": "憑記憶畫",
+        "detail": "不限時間；只有鉛筆、橡皮擦、顏色"
+      },
+      {
+        "step": 3,
+        "name": "辨認",
+        "detail": "隨機 6 張圖，3 張看過、3 張沒看過"
+      },
+      {
+        "step": 4,
+        "name": "臨摹",
+        "detail": "看著原本的 3 張照片畫，確認差別不在畫畫能力"
+      },
+      {
+        "step": 5,
+        "name": "問卷",
+        "detail": "VVIQ、OSIQ，量心像鮮明度"
+      }
+    ],
+    "annotated_objects": {
+      "廚房": 44,
+      "客廳": 29,
+      "臥室": 30
+    },
+    "remembered_objects": {
+      "廚房": {
+        "main": "桌子 93%、雕像 70%",
+        "largest_gap": "窗簾 15% 對 37%"
+      },
+      "客廳": {
+        "main": "壁爐 78%",
+        "largest_gap": "鏡子 45% 對 76%"
+      },
+      "臥室": {
+        "main": "床 97%、床柱 60%",
+        "largest_gap": "盆栽 16% 對 41%"
+      }
+    },
+    "participant_reports": [
+      "把看到的東西存成文字",
+      "記的是物件清單，不是畫面",
+      "先對自己描述，再照描述畫"
+    ]
+  },
+  "note": "數字照簡報內容記錄；逐物件比例是作者以公開資料另行統計的結果。"
+}

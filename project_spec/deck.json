@@ -1,0 +1,185 @@
+{
+  "live_url": "https://blind-description.vercel.app",
+  "source": "index.html（單一檔案，無建置步驟）",
+  "stage_size": [
+    1920,
+    1080
+  ],
+  "pages": 21,
+  "topics": [
+    "00 起源",
+    "01 關於心盲",
+    "02 重要心盲實驗",
+    "04 作品形式"
+  ],
+  "theme": {
+    "accent": "#4FE3FF",
+    "ink": "#EFE9DC",
+    "muted": "#A39DB3",
+    "card": "#221F2C",
+    "card_alt": "#2C2838",
+    "laser_green": "#B6FF2E",
+    "background": "瞳孔：深色中心、深藍暈，兩圈淡藍白光環持續向外擴散（每圈 27 秒）；內容頁亮度降到約 24%"
+  },
+  "controls": {
+    "next": [
+      "→",
+      "↓",
+      "PageDown",
+      "Space",
+      "Enter",
+      "點畫面右側"
+    ],
+    "previous": [
+      "←",
+      "↑",
+      "PageUp",
+      "Backspace",
+      "點畫面左側四分之一"
+    ],
+    "fullscreen": "F",
+    "jump": "網址加 #頁碼；內容頁可點頂端導覽列跳到該主題的章節頁"
+  },
+  "behaviours": [
+    "元素依序浮現，延遲由程式依 DOM 順序計算",
+    "流程線：單顆球逐段滑過，未到為虛線、滑過變實線，跑完重來",
+    "有 click_steps 的頁面要按完所有步驟才換頁",
+    "導覽列只出現在內容頁"
+  ],
+  "media": {
+    "img/scene-photo.jpg": "選取場景的實景照片",
+    "img/edges.png": "TouchDesigner 擷取的場景輪廓（轉成透明底）",
+    "img/td-outline.mp4": "TouchDesigner 擷取輪廓的螢幕錄影（720p）",
+    "img/scene.jpg": "SketchUp 生活角落截圖",
+    "img/scene-edges.png": "由 SketchUp 截圖計算的輪廓",
+    "img/scale.jpg": "心像鮮明度六階示意",
+    "img/kitchen.jpg, living.jpg, bedroom.jpg": "Bainbridge 等人 2021 研究使用的三張照片",
+    "img/kitchen-map.jpg, living-map.jpg, bedroom-map.jpg": "逐物件記憶比例標註圖"
+  },
+  "slides": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "title": "BLIND DESCRIPTION 盲描",
+      "reveal": "all_at_once"
+    },
+    {
+      "page": 2,
+      "kind": "agenda",
+      "title": "目錄"
+    },
+    {
+      "page": 3,
+      "kind": "section",
+      "title": "00 起源"
+    },
+    {
+      "page": 4,
+      "kind": "content",
+      "title": "回想一張圖…",
+      "topic": "00 起源"
+    },
+    {
+      "page": 5,
+      "kind": "content",
+      "title": "作品構想",
+      "topic": "00 起源"
+    },
+    {
+      "page": 6,
+      "kind": "section",
+      "title": "01 關於心盲"
+    },
+    {
+      "page": 7,
+      "kind": "content",
+      "title": "A-phantasia",
+      "topic": "01 關於心盲"
+    },
+    {
+      "page": 8,
+      "kind": "section",
+      "title": "02 重要心盲實驗"
+    },
+    {
+      "page": 9,
+      "kind": "content",
+      "title": "Brain Bridge Lab 用畫圖量化心盲 (2021)",
+      "topic": "02 重要心盲實驗"
+    },
+    {
+      "page": 10,
+      "kind": "content",
+      "title": "三張照片",
+      "topic": "02 重要心盲實驗"
+    },
+    {
+      "page": 11,
+      "kind": "content",
+      "title": "Brain Bridge Lab 用畫圖量化心盲 (2021)",
+      "topic": "02 重要心盲實驗"
+    },
+    {
+      "page": 12,
+      "kind": "content",
+      "title": "結果：每一景被記得的物件",
+      "topic": "02 重要心盲實驗"
+    },
+    {
+      "page": 13,
+      "kind": "content",
+      "title": "心盲者的記憶路徑？",
+      "topic": "02 重要心盲實驗"
+    },
+    {
+      "page": 14,
+      "kind": "section",
+      "title": "04 作品形式"
+    },
+    {
+      "page": 15,
+      "kind": "content",
+      "title": "PIVOT：從「做數據」轉向「讓人感知」",
+      "topic": "04 作品形式"
+    },
+    {
+      "page": 16,
+      "kind": "content",
+      "title": "Setting：現場環境示意",
+      "topic": "04 作品形式",
+      "click_steps": 2
+    },
+    {
+      "page": 17,
+      "kind": "content",
+      "title": "亮起的輪廓",
+      "topic": "04 作品形式",
+      "click_steps": 5
+    },
+    {
+      "page": 18,
+      "kind": "content",
+      "title": "Prototype 進度",
+      "topic": "04 作品形式"
+    },
+    {
+      "page": 19,
+      "kind": "content",
+      "title": "Physical Properties／Inherent Messages／Creative Possibilities／Story",
+      "topic": "04 作品形式",
+      "reveal": "all_at_once"
+    },
+    {
+      "page": 20,
+      "kind": "content",
+      "title": "自我評估",
+      "topic": "04 作品形式",
+      "reveal": "all_at_once"
+    },
+    {
+      "page": 21,
+      "kind": "closing",
+      "title": "Thank you"
+    }
+  ]
+}

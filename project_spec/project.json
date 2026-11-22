@@ -1,0 +1,13 @@
+{
+  "title": "盲描 Blind Description",
+  "cover_version": "2.1",
+  "deck_file_name": "盲描 3.0.pptx",
+  "status": "發想中（proposal 階段，尚未實作完成）",
+  "course": "實驗媒體藝術與設計（NYCU IAA）",
+  "proposal_date": "2026-11-23",
+  "topic": "心盲症（aphantasia）",
+  "one_line": "在 1:1 的生活角落裡，讓觀眾先察覺自己腦中的畫面，再面對它的退場。",
+  "repository": "https://github.com/anniebelly/blind-description",
+  "live_deck": "https://blind-description.vercel.app",
+  "last_updated": "2026-11-22"
+}

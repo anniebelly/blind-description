@@ -1,0 +1,21 @@
+{
+  "tool": "TouchDesigner",
+  "files": [
+    "mangmiao.toe",
+    "mangmiao.3.toe"
+  ],
+  "recording": "img/td-outline.mp4",
+  "done": [
+    "預先擷取畫面輪廓：鏡頭對到的場景即時轉成線條（OUTLINE_VIEW，1280×720）"
+  ],
+  "status": "原型已建好，待實測",
+  "to_verify": [
+    "投影機光線掌握",
+    "參與者的路徑是否可以對到 TD 描繪的輪廓"
+  ],
+  "open_questions": [
+    "「符合心盲者設定的輪廓」的判定規則",
+    "熄燈後那行字的用語：目前簡報寫「所以你腦中有畫面？」，較早的草稿寫「知道，但看不到？」",
+    "章節編號目前是 00、01、02、04，沒有 03"
+  ]
+}
