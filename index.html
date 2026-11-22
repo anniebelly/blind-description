@@ -24,8 +24,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
 .tag{position:absolute;left:0;top:60px;height:36px;min-width:368px;padding:0 28px 0 86px;background:#B3E534;color:#14121A;font-weight:700;font-size:23px;line-height:36px;letter-spacing:.04em;white-space:nowrap}
-.title{position:absolute;left:86px;right:86px;top:118px;font-size:59px;font-weight:500;line-height:1.25;letter-spacing:.01em}
-.body{position:absolute;left:86px;right:86px;top:250px;bottom:90px}
+.title{position:absolute;left:86px;right:86px;top:170px;font-size:59px;font-weight:500;line-height:1.25;letter-spacing:.01em}
+.body{position:absolute;left:86px;right:86px;top:250px;bottom:90px;margin-top:52px}
 .lime{color:var(--lime)}
 .mute{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px}
@@ -180,7 +180,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .laser{filter:drop-shadow(0 0 6px #7CFF00) drop-shadow(0 0 14px #7CFF00)}
 
 /* setting: on-site setup, lights on vs off */
-.setups{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.setups{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 64px}
 .setbox{border-radius:12px;overflow:hidden;border:1px solid #4A4658;background:#000}
 .setup{display:block;width:100%}
 .setups figcaption{font-size:26px;margin-top:12px}
@@ -240,8 +240,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 [data-step="1"] .e-faint{opacity:0}
 [data-step="2"] .ms[data-n="1"],[data-step="3"] .ms[data-n="1"],[data-step="4"] .ms[data-n="1"]{opacity:.5}
 [data-step="1"] .ms[data-n="1"]{opacity:1;border-left-color:var(--lime)}
-.mixsteps{gap:6px}
-.ms{padding-top:12px;padding-bottom:12px}
+.mixsteps{gap:0}
+.ms{padding-top:7px;padding-bottom:9px}
+.ms h4{font-size:28px;margin-bottom:2px}
+.ms p{font-size:22px;line-height:1.45}
+.ms b{font-size:40px}
 
 /* prototype video */
 .proto{display:grid;grid-template-columns:1130px 1fr;gap:54px;align-items:start}
@@ -255,7 +258,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 
 /* 25 self review */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
-.rev{padding:40px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:320px}
+.rev{padding:34px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:286px}
 .rev h3{font-size:40px;font-weight:700;display:flex;align-items:center;gap:22px;margin-bottom:30px}
 .rev h3::before{content:"";width:40px;height:40px;border-radius:8px;background:var(--lime);flex:0 0 auto}
 .rev p{font-size:28px;line-height:1.55}
@@ -267,6 +270,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .thanks h1 span{display:inline-block}
 
 /* chrome */
+#nav{position:absolute;left:86px;right:86px;top:50px;display:flex;gap:48px;padding-bottom:13px;border-bottom:1px solid #2A2735;font-size:21px;letter-spacing:.05em;color:#5F5B70;opacity:0;transition:opacity .45s ease;pointer-events:none}
+#nav.on{opacity:1}
+#nav span{position:relative;transition:color .45s ease}
+#nav span.cur{color:#A9BE78;font-weight:600}
+#nav span.cur::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:2px;background:#A9BE78}
 #bar{position:absolute;left:0;bottom:0;height:4px;background:var(--lime);width:0;transition:width .4s ease}
 #num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 #hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
@@ -298,7 +306,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
       <div class="conn" data-a="wipe"></div>
       <div class="node" data-a="pop"><h3>重要心盲實驗</h3><p>Brain Bridge Lab 用畫圖量化心盲 (2021)</p></div>
       <div class="conn" data-a="wipe"></div>
-      <div class="node" data-a="pop"><h3>作品形式</h3><p>呈現方式與邏輯</p></div>
+      <div class="node" data-a="pop"><h3>作品形式</h3><p>呈現方式與邏輯</p><p>Media 使用</p><p>自我評估</p></div>
     </div>
   </section>
 
@@ -306,8 +314,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">00</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>起源</h2></div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">00　起源</div>
+  <section data-topic="0" class="slide">
     <h2 class="title" data-a="up">回想一張圖…</h2>
     <div class="body">
       <div class="strip">
@@ -326,8 +333,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide concept">
-    <div class="tag" data-a="wipe">00　起源</div>
+  <section data-topic="0" class="slide concept">
     <h2 class="title" data-a="up">作品構想</h2>
     <div class="body" style="top:290px">
       <div class="sub" data-a="up">Blind Description 盲描</div>
@@ -346,8 +352,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">01</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>關於心盲</h2></div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">01　關於心盲</div>
+  <section data-topic="1" class="slide">
     <h2 class="title" data-a="up">A-phantasia</h2>
     <div class="body" style="top:232px">
       <p class="def" data-a="up">指一個人無法在腦中形成自發性的視覺心像（Visual Mental Imagery）</p>
@@ -368,8 +373,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">02</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>重要心盲實驗</h2></div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+  <section data-topic="2" class="slide">
     <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
     <div class="body" style="top:262px">
       <div class="q" data-a="up" data-w="2"><h4>研究問題</h4><p>沒有心像的人，憑記憶畫出一個房間時，留下了什麼、少了什麼？</p></div>
@@ -382,8 +386,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+  <section data-topic="2" class="slide">
     <h2 class="title" data-a="up">三張照片</h2>
     <div class="body" style="top:240px">
       <div class="photos" data-sync>
@@ -394,8 +397,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+  <section data-topic="2" class="slide">
     <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
     <div class="body">
       <div class="steps">
@@ -413,8 +415,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+  <section data-topic="2" class="slide">
     <h2 class="title" data-a="up">結果：每一景被記得的物件</h2>
     <div class="body" style="top:226px">
       <div class="photos small" data-sync>
@@ -425,8 +426,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+  <section data-topic="2" class="slide">
     <h2 class="title" data-a="up">心盲者的記憶路徑？</h2>
     <div class="body">
       <div class="memo">
@@ -455,9 +455,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">04</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>作品形式</h2></div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">04　作品形式</div>
-    <h2 class="title" data-a="up" style="top:150px">PIVOT：從「做數據」轉向「讓人感知」</h2>
+  <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">PIVOT：從「做數據」轉向「讓人感知」</h2>
     <div class="body">
       <div class="pivot">
         <div class="box" data-a="up" data-w="2.5"><h3>上一版</h3><p>以 2021 年的研究為資料基礎，<br>把統計結果做成 1:50 劇場模型</p></div>
@@ -467,8 +466,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide" data-steps="2">
-    <div class="tag" data-a="wipe">04　作品形式</div>
+  <section data-topic="3" class="slide" data-steps="2">
     <h2 class="title" data-a="up">Setting：現場環境示意</h2>
     <div class="body" style="top:222px">
       <ol class="legend" data-a="up">
@@ -558,8 +556,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide" data-steps="5">
-    <div class="tag" data-a="wipe">04　作品形式</div>
+  <section data-topic="3" class="slide" data-steps="5">
     <h2 class="title" data-a="up">亮起的輪廓</h2>
     <div class="body" style="top:226px">
       <div class="mix">
@@ -594,8 +591,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide">
-    <div class="tag" data-a="wipe">04　作品形式</div>
+  <section data-topic="3" class="slide">
     <h2 class="title" data-a="up">Prototype 進度</h2>
     <div class="body" style="top:226px">
       <div class="proto">
@@ -609,8 +605,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide" data-together>
-    <div class="tag" data-a="wipe">04　作品形式</div>
+  <section data-topic="3" class="slide" data-together>
     <div class="body" style="top:150px">
       <div class="tbl">
         <div class="r"><div class="k" data-a="up">Physical Properties</div><div class="v" data-a="up" data-w="2"><p>1:1 的生活角落、環境燈與投影：觀眾站在真實尺度的空間裡</p><p>綠光雷射筆只能指出位置，畫不出影像；關燈後，投影的線條是唯一光源</p></div></div>
@@ -621,8 +616,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide" data-together>
-    <div class="tag" data-a="wipe">04　作品形式</div>
+  <section data-topic="3" class="slide" data-together>
     <h2 class="title" data-a="up">自我評估</h2>
     <div class="body">
       <div class="grid2">
@@ -638,6 +632,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="thanks"><h1 data-split>Thank you</h1></div>
   </section>
 
+  <nav id="nav"><span>00　起源</span><span>01　關於心盲</span><span>02　重要心盲實驗</span><span>04　作品形式</span></nav>
   <div id="hint">← → 換頁　F 全螢幕</div>
   <div id="num"></div>
   <div id="bar"></div>
@@ -781,6 +776,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     timers.forEach(clearTimeout); timers=[];
     slides.forEach(function(s,i){s.classList.toggle('active',i===n)});
     if(slides[n].dataset.steps) slides[n].dataset.step='1';
+    var tp=slides[n].dataset.topic, nav=document.getElementById('nav');
+    nav.classList.toggle('on',tp!==undefined);
+    [].forEach.call(nav.children,function(s,i){ s.classList.toggle('cur',String(i)===tp) });
     [].forEach.call(document.querySelectorAll('video'),function(v){v.pause()});
     [].forEach.call(slides[n].querySelectorAll('video'),function(v){
       try{v.currentTime=0}catch(e){}
