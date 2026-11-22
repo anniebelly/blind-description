@@ -16,8 +16,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
 
 /* ambient background */
-.waves{position:absolute;left:0;bottom:0;width:3840px;height:420px;opacity:.16;animation:drift 38s linear infinite;pointer-events:none}
-.waves path{fill:none;stroke:var(--lime);stroke-width:1.2}
+.waves{position:absolute;left:0;bottom:0;width:3840px;height:620px;animation:drift 38s linear infinite;pointer-events:none}
+.waves path{fill:none;stroke:var(--lime);stroke-width:1.2;opacity:.16}
+.waves path.mid{stroke:#C8FF3A;stroke-width:1.8;opacity:.6}
 @keyframes drift{to{transform:translateX(-1920px)}}
 .glow{position:absolute;inset:0;background:radial-gradient(900px 600px at 78% 12%,rgba(200,255,58,.06),transparent 70%),radial-gradient(1100px 700px at 10% 100%,rgba(90,80,160,.16),transparent 70%);pointer-events:none}
 
@@ -49,9 +50,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 
 /* flowing connector */
 .conn{flex:0 0 auto;width:64px;height:14px;position:relative;align-self:center}
-.conn::before{content:"";position:absolute;left:0;right:11px;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--lime) 0 8px,transparent 8px 14px);animation:march .7s linear infinite}
-.conn::after{content:"";position:absolute;right:0;top:1px;border:6px solid transparent;border-left:11px solid var(--lime);border-right:0}
-@keyframes march{to{background-position:14px 0}}
+.conn::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:rgba(200,255,58,.32)}
+.conn::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(200,255,58,.9);animation:ball 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes ball{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
 
 /* 1 cover */
 .cover .date{position:absolute;right:108px;top:108px;font-size:28px;font-weight:700}
@@ -62,6 +63,13 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .cover h1 span{display:inline-block}
 .cover .zh{margin-top:26px;font-size:107px;font-weight:700;color:var(--lime);line-height:1.1}
 .cover .rule{width:120px;height:6px;background:var(--lime);margin-bottom:34px}
+
+/* section divider */
+.dv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dv-n{font-size:120px;font-weight:800;color:var(--lime);line-height:1;font-family:"Helvetica Neue",Arial,sans-serif}
+.dv-line{width:120px;height:6px;background:var(--lime);margin:36px 0 40px}
+.dv-t{font-size:112px;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.dv-t span{display:inline-block}
 
 /* 2 agenda */
 .agenda{position:absolute;left:86px;right:86px;top:50%;transform:translateY(-50%);display:flex;align-items:stretch;justify-content:space-between}
@@ -251,16 +259,16 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 #hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
 @keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.waves,.conn::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.waves,.conn::after{animation:none}}
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="glow"></div>
-  <svg class="waves" viewBox="0 0 3840 420" preserveAspectRatio="none">
-    <path d="M0 210 C 320 110 640 310 960 210 S 1600 110 1920 210 S 2560 310 2880 210 S 3520 110 3840 210"/>
-    <path d="M0 270 C 320 200 640 350 960 270 S 1600 190 1920 270 S 2560 350 2880 270 S 3520 190 3840 270"/>
-    <path d="M0 330 C 320 290 640 380 960 330 S 1600 280 1920 330 S 2560 380 2880 330 S 3520 280 3840 330"/>
+  <svg class="waves" viewBox="0 0 3840 620" preserveAspectRatio="none">
+    <path d="M0 250 C 320 -50 640 550 960 250 S 1600 -50 1920 250 S 2560 550 2880 250 S 3520 -50 3840 250"/>
+    <path class="mid" d="M0 340 C 320 115 640 565 960 340 S 1600 115 1920 340 S 2560 565 2880 340 S 3520 115 3840 340"/>
+    <path d="M0 450 C 320 315 640 585 960 450 S 1600 315 1920 450 S 2560 585 2880 450 S 3520 315 3840 450"/>
   </svg>
 
   <!-- 1 -->
@@ -291,6 +299,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 3 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">00</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>起源</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">00　起源</div>
     <h2 class="title" data-a="up">回想一張圖…</h2>
@@ -329,6 +342,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 5 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">03</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>PIVOT</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">03　PIVOT</div>
     <div class="body" style="top:150px">
@@ -342,6 +360,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 6 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">01</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>關於心盲</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">01　關於心盲</div>
     <h2 class="title" data-a="up">A-phantasia</h2>
@@ -361,6 +384,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 7 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">02</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>PIVOT</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">02　PIVOT</div>
     <h2 class="title" data-a="up" style="top:150px">從「把數據做準」轉向「讓人感知」</h2>
@@ -374,6 +402,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 9 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">03</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>重要心盲實驗</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">03　重要心盲實驗</div>
     <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
@@ -462,6 +495,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- new: setting -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">05</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>作品形式</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">05　作品形式</div>
     <h2 class="title" data-a="up">Setting：現場環境示意</h2>
@@ -606,6 +644,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <!-- 25 -->
+  <!-- section divider -->
+  <section class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">06</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>自我評估</h2></div>
+  </section>
+
   <section class="slide">
     <div class="tag" data-a="wipe">06　自我評估</div>
     <h2 class="title" data-a="up">原創性、可行性、實驗性、技術突破性</h2>
