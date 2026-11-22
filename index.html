@@ -73,11 +73,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 
 /* 2 agenda */
 .agenda{position:absolute;left:86px;right:86px;top:50%;transform:translateY(-50%);display:flex;align-items:stretch;justify-content:space-between}
-.agenda .node{width:300px;min-height:320px;padding:38px 30px;border-radius:22px;background:var(--card2);border:1px solid var(--line)}
+.agenda .node{width:330px;min-height:320px;padding:38px 30px;border-radius:22px;background:var(--card2);border:1px solid var(--line)}
 .agenda .node:nth-of-type(even){background:var(--card)}
 .agenda .node h3{font-size:37px;font-weight:700;color:var(--lime);margin-bottom:52px;white-space:nowrap}
 .agenda .node p{font-size:28px;line-height:1.5}
-.agenda .conn{width:54px}
+.agenda .conn{flex:1;width:auto;margin:0 16px}
 
 /* 3 spectrum */
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
@@ -271,7 +271,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <path d="M0 450 C 320 315 640 585 960 450 S 1600 315 1920 450 S 2560 585 2880 450 S 3520 315 3840 450"/>
   </svg>
 
-  <!-- 1 -->
   <section class="slide cover">
     <div class="date" data-a="fade">Nov. 23 2026</div>
     <div class="main">
@@ -283,14 +282,11 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     <div class="course" data-a="fade">實驗媒體藝術與設計</div>
   </section>
 
-  <!-- 2 -->
   <section class="slide">
     <div class="agenda">
       <div class="node" data-a="pop"><h3>起源</h3><p>回想一張圖…</p><p>作品動機與意圖</p></div>
       <div class="conn" data-a="wipe"></div>
       <div class="node" data-a="pop"><h3>關於心盲</h3><p>A-phantasia</p></div>
-      <div class="conn" data-a="wipe"></div>
-      <div class="node" data-a="pop"><h3>PIVOT</h3><p>從「把數據做準」轉向「讓人感知」</p></div>
       <div class="conn" data-a="wipe"></div>
       <div class="node" data-a="pop"><h3>重要心盲實驗</h3><p>Brain Bridge Lab 用畫圖量化心盲 (2021)</p></div>
       <div class="conn" data-a="wipe"></div>
@@ -298,8 +294,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 3 -->
-  <!-- section divider -->
   <section class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">00</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>起源</h2></div>
   </section>
@@ -324,7 +318,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 4 -->
   <section class="slide concept">
     <div class="tag" data-a="wipe">00　起源</div>
     <h2 class="title" data-a="up">作品構想</h2>
@@ -341,14 +334,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 5 -->
-  <!-- section divider -->
-  <section class="slide divider">
-    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">03</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>PIVOT</h2></div>
-  </section>
-
   <section class="slide">
-    <div class="tag" data-a="wipe">03　PIVOT</div>
+    <div class="tag" data-a="wipe">00　起源</div>
     <div class="body" style="top:150px">
       <div class="tbl">
         <div class="r"><div class="k" data-a="up">Physical Properties</div><div class="v" data-a="up" data-w="2"><p>1:1 的生活角落、環境燈與投影：觀眾站在真實尺度的空間裡</p><p>綠光雷射筆只能指出位置，畫不出影像；關燈後，投影的線條是唯一光源</p></div></div>
@@ -359,8 +346,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 6 -->
-  <!-- section divider -->
   <section class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">01</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>關於心盲</h2></div>
   </section>
@@ -383,32 +368,12 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 7 -->
-  <!-- section divider -->
   <section class="slide divider">
-    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">02</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>PIVOT</h2></div>
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">02</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>重要心盲實驗</h2></div>
   </section>
 
   <section class="slide">
-    <div class="tag" data-a="wipe">02　PIVOT</div>
-    <h2 class="title" data-a="up" style="top:150px">從「把數據做準」轉向「讓人感知」</h2>
-    <div class="body">
-      <div class="pivot">
-        <div class="box" data-a="up" data-w="2.5"><h3>上一版</h3><p>以 2021 年的研究為資料基礎，<br>把統計結果做成 1:50 劇場模型</p></div>
-        <div class="conn" data-a="wipe" data-w="2.5" style="animation-duration:.9s"></div>
-        <div class="box now" data-a="pop"><h3>這一版</h3><p>論文退為靈感；用 1:1 的生活角落、雷射筆與投影，讓觀眾親身經歷「知道，但看不到」</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 -->
-  <!-- section divider -->
-  <section class="slide divider">
-    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">03</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>重要心盲實驗</h2></div>
-  </section>
-
-  <section class="slide">
-    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
     <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
     <div class="body" style="top:262px">
       <div class="q" data-a="up" data-w="2"><h4>研究問題</h4><p>沒有心像的人，憑記憶畫出一個房間時，留下了什麼、少了什麼？</p></div>
@@ -421,9 +386,20 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 11 -->
   <section class="slide">
-    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
+    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+    <h2 class="title" data-a="up">三張照片</h2>
+    <div class="body" style="top:240px">
+      <div class="photos">
+        <figure data-a="blur" data-w="2.5"><img src="img/kitchen.jpg" alt="廚房"><figcaption><h3>廚房</h3><p>約 44 個標註物件</p></figcaption></figure>
+        <figure data-a="blur" data-w="2.5"><img src="img/living.jpg" alt="客廳"><figcaption><h3>客廳</h3><p>約 29 個標註物件</p></figcaption></figure>
+        <figure data-a="blur"><img src="img/bedroom.jpg" alt="臥室"><figcaption><h3>臥室</h3><p>約 30 個標註物件</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
     <h2 class="title" data-a="up">Brain Bridge Lab 用畫圖量化心盲 (2021)</h2>
     <div class="body">
       <div class="steps">
@@ -441,23 +417,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 12 -->
   <section class="slide">
-    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
-    <h2 class="title" data-a="up">三張照片</h2>
-    <div class="body" style="top:240px">
-      <div class="photos">
-        <figure data-a="blur" data-w="2.5"><img src="img/kitchen.jpg" alt="廚房"><figcaption><h3>廚房</h3><p>約 44 個標註物件</p></figcaption></figure>
-        <figure data-a="blur" data-w="2.5"><img src="img/living.jpg" alt="客廳"><figcaption><h3>客廳</h3><p>約 29 個標註物件</p></figcaption></figure>
-        <figure data-a="blur"><img src="img/bedroom.jpg" alt="臥室"><figcaption><h3>臥室</h3><p>約 30 個標註物件</p></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 14 -->
-  <section class="slide">
-    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
-    <h2 class="title" data-a="up">每一景被記得的物件</h2>
+    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+    <h2 class="title" data-a="up">結果：每一景被記得的物件</h2>
     <div class="body" style="top:226px">
       <div class="photos small">
         <figure><img data-a="blur" data-w="2" src="img/kitchen-map.jpg" alt="廚房"><figcaption><h3 data-a="up">廚房</h3><p data-a="up">主角：桌子 93%、雕像 70%</p><p class="d" data-a="up" data-w="2">差最多：窗簾 15% 對 37%</p></figcaption></figure>
@@ -467,10 +429,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 15 -->
   <section class="slide">
-    <div class="tag" data-a="wipe">03　重要心盲實驗</div>
-    <h2 class="title" data-a="up">心盲者把畫面存成一張清單</h2>
+    <div class="tag" data-a="wipe">02　重要心盲實驗</div>
+    <h2 class="title" data-a="up">心盲者的記憶路徑？</h2>
     <div class="body">
       <div class="memo">
         <div class="col" data-a="blur" data-w="3"><img src="img/bedroom.jpg" alt="臥室"><p class="cap">看到的照片</p></div>
@@ -494,14 +455,24 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- new: setting -->
-  <!-- section divider -->
   <section class="slide divider">
-    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">05</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>作品形式</h2></div>
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">04</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>作品形式</h2></div>
   </section>
 
   <section class="slide">
-    <div class="tag" data-a="wipe">05　作品形式</div>
+    <div class="tag" data-a="wipe">04　作品形式</div>
+    <h2 class="title" data-a="up" style="top:150px">PIVOT：從「做數據」轉向「讓人感知」</h2>
+    <div class="body">
+      <div class="pivot">
+        <div class="box" data-a="up" data-w="2.5"><h3>上一版</h3><p>以 2021 年的研究為資料基礎，<br>把統計結果做成 1:50 劇場模型</p></div>
+        <div class="conn" data-a="wipe" data-w="2.5" style="animation-duration:.9s"></div>
+        <div class="box now" data-a="pop"><h3>這一版</h3><p>論文退為靈感；用 1:1 的生活角落、雷射筆與投影，讓觀眾親身經歷「知道，但看不到」</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="tag" data-a="wipe">04　作品形式</div>
     <h2 class="title" data-a="up">Setting：現場環境示意</h2>
     <div class="body" style="top:222px">
       <div class="setups">
@@ -591,10 +562,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- new: what lights up after dark (click-stepped) -->
   <section class="slide" data-steps="4">
-    <div class="tag" data-a="wipe">05　作品形式</div>
-    <h2 class="title" data-a="up">熄燈後，哪些輪廓會亮起？</h2>
+    <div class="tag" data-a="wipe">04　作品形式</div>
+    <h2 class="title" data-a="up">亮起的輪廓</h2>
     <div class="body" style="top:226px">
       <div class="mix">
         <div data-a="fade">
@@ -627,10 +597,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- new: prototype progress -->
   <section class="slide">
-    <div class="tag" data-a="wipe">05　作品形式</div>
-    <h2 class="title" data-a="up">現在 prototype 的進度</h2>
+    <div class="tag" data-a="wipe">04　作品形式</div>
+    <h2 class="title" data-a="up">Prototype 進度</h2>
     <div class="body" style="top:226px">
       <div class="proto">
         <div class="vid" data-a="blur" data-w="3"><video src="img/td-outline.mp4" muted loop playsinline preload="metadata"></video></div>
@@ -643,15 +612,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 25 -->
-  <!-- section divider -->
-  <section class="slide divider">
-    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">06</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>自我評估</h2></div>
-  </section>
-
   <section class="slide">
-    <div class="tag" data-a="wipe">06　自我評估</div>
-    <h2 class="title" data-a="up">原創性、可行性、實驗性、技術突破性</h2>
+    <div class="tag" data-a="wipe">04　作品形式</div>
+    <h2 class="title" data-a="up">自我評估</h2>
     <div class="body">
       <div class="grid2">
         <div class="rev" data-a="pop" data-w="2"><h3>原創性</h3><p>查到的心盲作品多以數據資料來呈現，這件作品是讓心像者先察覺自己的心像，再面對它的退場。</p></div>
@@ -662,7 +625,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <!-- 26 -->
   <section class="slide">
     <div class="thanks"><h1 data-split>Thank you</h1></div>
   </section>
