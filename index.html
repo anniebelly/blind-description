@@ -16,10 +16,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
 
 /* ambient background */
-.waves{position:absolute;left:0;bottom:0;width:3840px;height:620px;animation:drift 38s linear infinite;pointer-events:none}
-.waves path{fill:none;stroke:var(--lime);stroke-width:1.2;opacity:.16}
-.waves path.mid{stroke:#C8FF3A;stroke-width:1.8;opacity:.6}
-@keyframes drift{to{transform:translateX(-1920px)}}
+.waves{position:absolute;left:0;bottom:0;width:1920px;height:620px;pointer-events:none}
+.waves path{fill:none;stroke:#EFE9DC;stroke-width:1.3;opacity:.15}
 .glow{position:absolute;inset:0;background:radial-gradient(900px 600px at 78% 12%,rgba(200,255,58,.06),transparent 70%),radial-gradient(1100px 700px at 10% 100%,rgba(90,80,160,.16),transparent 70%);pointer-events:none}
 
 /* slides */
@@ -259,17 +257,13 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 #hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
 @keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.waves,.conn::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}.conn::after{animation:none}}
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="glow"></div>
-  <svg class="waves" viewBox="0 0 3840 620" preserveAspectRatio="none">
-    <path d="M0 250 C 320 -50 640 550 960 250 S 1600 -50 1920 250 S 2560 550 2880 250 S 3520 -50 3840 250"/>
-    <path class="mid" d="M0 340 C 320 115 640 565 960 340 S 1600 115 1920 340 S 2560 565 2880 340 S 3520 115 3840 340"/>
-    <path d="M0 450 C 320 315 640 585 960 450 S 1600 315 1920 450 S 2560 585 2880 450 S 3520 315 3840 450"/>
-  </svg>
+  <svg class="waves" viewBox="0 0 1920 620" preserveAspectRatio="none"><path/><path/><path/></svg>
 
   <section class="slide cover">
     <div class="date" data-a="fade">Nov. 23 2026</div>
@@ -663,6 +657,34 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
       }
       requestAnimationFrame(tick);
     })(0);
+  })();
+
+  // background: three ropes, each shaken on its own mix of wavelengths and speeds so they never move in step
+  (function(){
+    var paths=document.querySelectorAll('.waves path');
+    var ropes=[
+      {y:250, w:[[1500,.9,110],[620,-1.7,55],[340,2.6,22]], m:[.31,.53,.19], p:[0,2.1,4.4]},
+      {y:340, w:[[1100,1.3,95],[480,2.1,50],[260,-3.1,20]], m:[.47,.23,.61], p:[1.3,5.2,.7]},
+      {y:450, w:[[1900,-.7,80],[760,1.5,45],[410,2.3,18]], m:[.23,.41,.37], p:[3.9,.4,2.8]}
+    ];
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function draw(ms){
+      var t=ms/1000;
+      for(var i=0;i<3;i++){
+        var r=ropes[i], d='';
+        for(var x=0;x<=1920;x+=16){
+          var grip=.3+.7*x/1920, y=r.y;
+          for(var k=0;k<3;k++){
+            var c=r.w[k], swell=.55+.45*Math.sin(t*r.m[k]+r.p[k]);
+            y+=c[2]*swell*grip*Math.sin(x/c[0]*6.2832-t*c[1]+r.p[k]);
+          }
+          d+=(x?'L':'M')+x+' '+y.toFixed(1);
+        }
+        paths[i].setAttribute('d',d);
+      }
+      if(!still) requestAnimationFrame(draw);
+    }
+    draw(0);
   })();
 
   // split headline text into letters that come into focus one by one
