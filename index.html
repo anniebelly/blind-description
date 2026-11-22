@@ -173,6 +173,48 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .panels p{font-size:25px;color:var(--mute);text-align:center;margin-top:12px}
 .laser{filter:drop-shadow(0 0 6px #7CFF00) drop-shadow(0 0 14px #7CFF00)}
 
+/* stepped explainer: path x outline x aphantasia filter */
+.mix{display:grid;grid-template-columns:1130px 1fr;gap:54px;align-items:start}
+.mixview{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid #4A4658;transition:background 1.2s ease}
+.mixview svg{display:block;width:100%}
+[data-step="1"] .mixview,[data-step="2"] .mixview{background:#2B2620}
+.lamp{position:absolute;left:18px;top:16px;font-size:22px;padding:6px 16px 6px 14px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid #4A4658;color:var(--mute);display:flex;align-items:center;gap:10px}
+.lamp i{width:12px;height:12px;border-radius:50%;background:#4A4658;transition:all .8s}
+.lamp .on{display:none}
+[data-step="1"] .lamp i,[data-step="2"] .lamp i{background:#FFD98A;box-shadow:0 0 14px #FFD98A}
+[data-step="1"] .lamp .on,[data-step="2"] .lamp .on{display:inline}
+[data-step="1"] .lamp .off,[data-step="2"] .lamp .off{display:none}
+.e-faint{opacity:.32;transition:opacity 1.2s ease}
+[data-step="3"] .e-faint,[data-step="4"] .e-faint{opacity:.05}
+.e-keep,.e-drop{opacity:0;transition:opacity 1.4s ease}
+[data-step="3"] .e-keep,[data-step="3"] .e-drop,[data-step="4"] .e-keep{opacity:1}
+.trace{fill:none;stroke:#B6FF2E;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity 1.2s ease}
+.active[data-step="2"] .trace{opacity:.95;animation:trace 7s linear forwards}
+[data-step="3"] .trace{stroke-dashoffset:0;opacity:.2}
+[data-step="4"] .trace{stroke-dashoffset:0;opacity:0}
+.dot{fill:none;stroke:#F2FFC8;stroke-width:20;stroke-linecap:round;stroke-dasharray:.0001 1;opacity:0}
+.active[data-step="2"] .dot{opacity:1;animation:dot 7s linear forwards}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dot{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+.mixsteps{display:flex;flex-direction:column;gap:14px}
+.ms{display:grid;grid-template-columns:76px 1fr;padding:16px 18px 18px 0;border-left:3px solid transparent;padding-left:20px;opacity:.26;transition:opacity .6s ease,border-color .6s ease}
+.ms b{font-size:44px;font-weight:800;color:var(--lime);line-height:1.1}
+.ms h4{font-size:30px;font-weight:700;line-height:1.35;margin-bottom:6px}
+.ms p{font-size:24px;line-height:1.5;color:var(--mute)}
+[data-step="2"] .ms[data-n="1"],[data-step="3"] .ms[data-n="1"],[data-step="3"] .ms[data-n="2"],[data-step="4"] .ms{opacity:.5}
+[data-step="1"] .ms[data-n="1"],[data-step="2"] .ms[data-n="2"],[data-step="3"] .ms[data-n="3"],[data-step="4"] .ms[data-n="4"]{opacity:1;border-left-color:var(--lime)}
+.mixhint{margin-top:14px;font-size:20px;color:var(--mute)}
+
+/* prototype video */
+.proto{display:grid;grid-template-columns:1130px 1fr;gap:54px;align-items:start}
+.vid{aspect-ratio:1.75;border-radius:12px;overflow:hidden;border:1px solid #4A4658;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.pnote .pn{padding:20px 0 22px;border-top:1px solid var(--line)}
+.pnote .pn:first-child{border-top:0;padding-top:4px}
+.pnote h4{font-size:26px;font-weight:700;color:var(--lime);margin-bottom:8px}
+.pnote p{font-size:28px;line-height:1.5}
+.pnote p+p{margin-top:6px}
+
 /* 25 self review */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
 .rev{padding:40px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:320px}
@@ -450,6 +492,58 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
+  <!-- new: what lights up after dark (click-stepped) -->
+  <section class="slide" data-steps="4">
+    <div class="tag" data-a="wipe">05　作品形式</div>
+    <h2 class="title" data-a="up">熄燈後，哪些輪廓會亮起？</h2>
+    <div class="body" style="top:226px">
+      <div class="mix">
+        <div data-a="fade">
+          <div class="mixview">
+            <svg viewBox="0 0 2000 1113">
+              <defs>
+                <path id="lp" pathLength="1" d="M655 392L840 410L1040 440L1042 520L1030 590L1000 500L700 455L705 500L1005 530L975 570L740 535L780 620C800 560 940 580 950 660C955 740 800 760 775 690C765 650 775 630 780 620L660 700L652 845L760 850L655 845L650 392L900 300L1125 385L1178 388L1175 470L1200 560L1205 700L1030 700L1025 600L1075 530L1115 480L1125 385L885 712L1128 716L1132 1055L892 1060L885 712L960 900L1070 895L1072 1015L958 1018L960 900L765 775L870 772L868 1065L755 1068L765 775L1170 600L1370 660L1575 720L1578 1050L1165 1056L1168 600L1240 640L1238 1050L1310 1050L1312 665L1390 690L1388 1050L1470 1050L1472 715L1580 702L1825 712L1832 1040L1585 1046L1580 702L1725 760L1800 760L1795 850L1725 848L1594 412L1712 404L1716 532L1602 538L1594 412"/>
+                <path id="kp" d="M1105 372H1190L1195 520L1215 590V712H1135V700H1015V600L1060 530L1100 500ZM745 768H885V700H1140V1075H745ZM1160 580L1380 640L1580 700H1840V1075H1140V712H1160Z"/>
+                <mask id="m-path" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1113"><use href="#lp" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask>
+                <mask id="m-keep" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1113"><use href="#kp" fill="#fff"/></mask>
+                <mask id="m-drop" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1113"><rect width="2000" height="1113" fill="#fff"/><use href="#kp" fill="#000"/></mask>
+              </defs>
+              <image class="e-faint" href="img/edges.png" width="2000" height="1113"/>
+              <g class="e-drop" mask="url(#m-drop)"><image href="img/edges.png" width="2000" height="1113" mask="url(#m-path)"/></g>
+              <g class="e-keep" mask="url(#m-keep)"><image href="img/edges.png" width="2000" height="1113" mask="url(#m-path)"/></g>
+              <use class="trace" href="#lp"/>
+              <use class="dot" href="#lp"/>
+            </svg>
+            <div class="lamp"><i></i><span class="on">環境燈：開</span><span class="off">環境燈：關</span></div>
+          </div>
+          <p class="mixhint">按 → 進入下一步</p>
+        </div>
+        <div class="mixsteps" data-a="fade">
+          <div class="ms" data-n="1"><b>01</b><div><h4>預先擷取場景輪廓</h4><p>掃描場景並投影在實際場景的位置；環境燈亮時，投影畫面很淡</p></div></div>
+          <div class="ms" data-n="2"><b>02</b><div><h4>邊指邊介紹，系統記下路徑</h4><p>參與者拿雷射筆指出每個物件、描繪它的輪廓</p></div></div>
+          <div class="ms" data-n="3"><b>03</b><div><h4>熄燈，剛剛畫的路徑亮起</h4><p>只呈現路徑和場景輪廓交集的部分，避免太凌亂</p></div></div>
+          <div class="ms" data-n="4"><b>04</b><div><h4>只有符合心盲者設定的輪廓才會出現</h4><p>留下的是場景的骨架；周邊的、裝飾的不出現</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- new: prototype progress -->
+  <section class="slide">
+    <div class="tag" data-a="wipe">05　作品形式</div>
+    <h2 class="title" data-a="up">現在 prototype 的進度</h2>
+    <div class="body" style="top:226px">
+      <div class="proto">
+        <div class="vid" data-a="blur" data-w="3"><video src="img/td-outline.mp4" muted loop playsinline preload="metadata"></video></div>
+        <div class="pnote">
+          <div class="pn" data-a="up" data-w="2"><h4>螢幕錄影</h4><p>在 TouchDesigner 中預先擷取畫面輪廓：鏡頭對到的場景即時轉成線條</p></div>
+          <div class="pn" data-a="up" data-w="2"><h4>目前狀態</h4><p>原型已建好，待實測</p></div>
+          <div class="pn" data-a="up"><h4>待確認</h4><p>投影機光線掌握</p><p>參與者的路徑是否可以對到 TD 描繪的輪廓</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 25 -->
   <section class="slide">
     <div class="tag" data-a="wipe">06　自我評估</div>
@@ -529,6 +623,12 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     cur=n;
     timers.forEach(clearTimeout); timers=[];
     slides.forEach(function(s,i){s.classList.toggle('active',i===n)});
+    if(slides[n].dataset.steps) slides[n].dataset.step='1';
+    [].forEach.call(document.querySelectorAll('video'),function(v){v.pause()});
+    [].forEach.call(slides[n].querySelectorAll('video'),function(v){
+      try{v.currentTime=0}catch(e){}
+      timers.push(setTimeout(function(){var p=v.play(); if(p&&p.catch) p.catch(function(){})},700));
+    });
     [].forEach.call(slides[n].querySelectorAll('[data-count]'),function(el){
       var host=el.closest('[data-a]');
       countUp(el, host?+host.dataset.d:0);
@@ -538,10 +638,18 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     try{history.replaceState(null,'','#'+(n+1))}catch(e){}
   }
 
+  // slides with data-steps advance through their steps before moving on
+  function go(dir){
+    var s=slides[cur], total=+(s.dataset.steps||0), st=+(s.dataset.step||1);
+    if(total && st+dir>=1 && st+dir<=total){ s.dataset.step=String(st+dir); return; }
+    show(cur+dir);
+  }
+  window.deckGo=go;
+
   addEventListener('keydown',function(e){
     var k=e.key;
-    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
-    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(-1)}
     else if(k==='Home'){show(0)}
     else if(k==='End'){show(slides.length-1)}
     else if(k==='f'||k==='F'){
@@ -549,7 +657,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
       else document.documentElement.requestFullscreen();
     }
   });
-  addEventListener('click',function(e){ show(cur+(e.clientX<innerWidth*0.25?-1:1)) });
+  addEventListener('click',function(e){ go(e.clientX<innerWidth*0.25?-1:1) });
   addEventListener('hashchange',function(){ show((parseInt(location.hash.slice(1),10)||1)-1) });
 
   show((parseInt(location.hash.slice(1),10)||1)-1);
