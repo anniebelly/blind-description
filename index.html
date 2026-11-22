@@ -464,7 +464,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   <!-- new: setting -->
   <section class="slide">
     <div class="tag" data-a="wipe">05　作品形式</div>
-    <h2 class="title" data-a="up">Setting：現場環境架設</h2>
+    <h2 class="title" data-a="up">Setting：現場環境示意</h2>
     <div class="body" style="top:222px">
       <div class="setups">
         <figure data-a="blur" data-w="3">
@@ -524,8 +524,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
               <ellipse cx="1000" cy="1152" rx="34" ry="9" fill="#fff" opacity=".85"/>
               <image class="proj-full" href="img/scene-edges.png" x="519" y="0" width="1162" height="1022"/>
               <image class="proj-frag" href="img/scene-edges.png" x="519" y="0" width="1162" height="1022" mask="url(#m-set)"/>
-              <path d="M1584 774L1215 655" stroke="#8CFF1A" stroke-width="4" opacity=".85"/>
-              <circle cx="1215" cy="655" r="16" fill="#8CFF1A" opacity=".35"/><circle cx="1215" cy="655" r="8" fill="#D8FF8A"/>
+              <line class="lz-beam" x1="1584" y1="774" x2="1215" y2="655" stroke="#8CFF1A" stroke-width="4" opacity=".85"/>
+              <g class="lz-dot" transform="translate(1215 655)"><circle r="18" fill="#8CFF1A" opacity=".35"/><circle r="8" fill="#D8FF8A"/></g>
               <!-- numbered markers -->
               <g class="mk"><circle cx="1560" cy="110" r="34"/><text x="1560" y="126">1</text></g>
               <g class="mk"><circle cx="868" cy="1160" r="34"/><text x="868" y="1176">2</text></g>
@@ -550,55 +550,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         <li><b>5</b>受試者：站在光路旁，手持綠光雷射筆</li>
         <li><b>6</b>環境燈：開燈時介紹，關燈後只剩投影</li>
       </ol>
-    </div>
-  </section>
-
-  <!-- 21 -->
-  <section class="slide">
-    <div class="tag" data-a="wipe">05　作品形式</div>
-    <h2 class="title" data-a="up">講過的不一定留下：熄燈後只剩場景的骨架</h2>
-    <div class="body" style="top:226px">
-      <div class="flow">
-        <div class="f" data-a="up" data-w="1.5"><div class="num">01</div><div class="conn"></div><p>暖光下我問「這裡有什麼？」參與者拿雷射筆邊指邊介紹</p></div>
-        <div class="f" data-a="up" data-w="1.5"><div class="num">02</div><div class="conn"></div><p>純黑十秒後，出現一行字：「所以你腦中有畫面？」</p></div>
-        <div class="f" data-a="up" data-w="1.5"><div class="num">03</div><div class="conn"></div><p>播放心盲者自述音檔</p></div>
-        <div class="f" data-a="up" data-w="2"><div class="num">04</div><p>他指過的每個地方都亮起，包含窗簾、披肩</p></div>
-      </div>
-      <div class="panels">
-        <div data-a="fade" data-w="6">
-          <svg viewBox="0 0 537.6 336">
-            <rect width="537.6" height="336" fill="#E9DFC8"/>
-            <ellipse cx="268.8" cy="290.4" rx="182.4" ry="26.4" fill="#B9A98C"/>
-            <rect x="192" y="28.8" width="105.6" height="67.2" fill="#fff"/>
-            <rect x="144" y="110.4" width="192" height="86.4" rx="14" fill="#B5A283"/>
-            <rect x="124.8" y="177.6" width="230.4" height="100.8" rx="16" fill="#C9B79A"/>
-            <rect x="430.1" y="124.8" width="4.8" height="163.2" fill="#6B5B45"/>
-            <path d="M409 67.2h46l15.4 57.6h-76.8z" fill="#F6E7B0"/>
-            <ellipse cx="432" cy="289" rx="24" ry="5.8" fill="#6B5B45"/>
-            <circle r="4.5" fill="#B6FF2E" class="laser">
-              <animateMotion dur="9s" repeatCount="indefinite" path="M192 29H298V96H192V29L144 112H336V196H355V278H125V178H144V112L394 125L409 67H455L470 125H432V288L451 290A182 26 0 1 1 87 290A182 26 0 1 1 451 290L192 29"/>
-            </circle>
-          </svg>
-          <p>開燈：邊指邊介紹</p>
-        </div>
-        <div data-a="fade" data-w="2">
-          <svg viewBox="0 0 537.6 336">
-            <rect x=".5" y=".5" width="536.6" height="335" fill="#000" stroke="#4A4658"/>
-            <text data-a="blur" data-gap="6" data-w="5" x="268.8" y="177" text-anchor="middle" fill="#F5EBD0" font-size="27" style="animation-duration:1.6s">所以你腦中有畫面？</text>
-          </svg>
-          <p>熄燈：純黑十秒，然後一行字</p>
-        </div>
-        <div data-a="fade" data-w="2">
-          <svg viewBox="0 0 537.6 336" fill="none" stroke="#F5EBD0" stroke-width="2">
-            <rect x=".5" y=".5" width="536.6" height="335" fill="#000" stroke="#4A4658" stroke-width="1"/>
-            <rect data-a="draw" data-w="3" pathLength="1" x="192" y="28.8" width="105.6" height="67.2"/>
-            <rect data-a="draw" data-w="3" pathLength="1" x="144" y="110.4" width="192" height="86.4" rx="14"/>
-            <rect data-a="draw" data-w="3" pathLength="1" x="124.8" y="177.6" width="230.4" height="100.8" rx="16"/>
-            <ellipse data-a="draw" pathLength="1" cx="268.8" cy="290.4" rx="182.4" ry="26.4"/>
-          </svg>
-          <p>音檔播放，同時輪廓亮起</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -694,7 +645,19 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   // setting slide: the lights-off picture is the same drawing with a different light state
   (function(){
     var a=document.querySelector('#setA svg'), b=document.getElementById('setB');
-    if(a&&b){ var c=a.cloneNode(true); c.classList.add('off'); b.appendChild(c); }
+    if(!a||!b) return;
+    var c=a.cloneNode(true); c.classList.add('off'); b.appendChild(c);
+    // lights-on picture: the laser dot keeps wandering over the scene while the participant describes it
+    var path=a.querySelector('#sp'), beam=a.querySelector('.lz-beam'), dot=a.querySelector('.lz-dot');
+    var len=path.getTotalLength(), slide=a.closest('.slide');
+    (function tick(now){
+      if(slide.classList.contains('active')){
+        var p=path.getPointAtLength((now/1000*330)%len);
+        beam.setAttribute('x2',p.x); beam.setAttribute('y2',p.y);
+        dot.setAttribute('transform','translate('+p.x+' '+p.y+')');
+      }
+      requestAnimationFrame(tick);
+    })(0);
   })();
 
   // split headline text into letters that come into focus one by one
