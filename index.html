@@ -323,7 +323,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide divider">
+  <section data-topic="0" class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">00</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>起源</h2></div>
   </section>
 
@@ -361,7 +361,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide divider">
+  <section data-topic="1" class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">01</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>關於心盲</h2></div>
   </section>
 
@@ -382,7 +382,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide divider">
+  <section data-topic="2" class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">02</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>重要心盲實驗</h2></div>
   </section>
 
@@ -464,7 +464,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section class="slide divider">
+  <section data-topic="3" class="slide divider">
     <div class="dv"><div class="dv-n" data-a="blur" data-w="2">04</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>作品形式</h2></div>
   </section>
 
@@ -768,7 +768,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     var sc=slides[n].classList;
     document.getElementById('pupil').classList.toggle('dim',!(sc.contains('cover')||sc.contains('divider')||!!slides[n].querySelector('.thanks')));
     var tp=slides[n].dataset.topic, nav=document.getElementById('nav');
-    nav.classList.toggle('on',tp!==undefined);
+    nav.classList.toggle('on',!sc.contains('cover'));
     [].forEach.call(nav.children,function(s,i){ s.classList.toggle('cur',String(i)===tp) });
     [].forEach.call(document.querySelectorAll('video'),function(v){v.pause()});
     [].forEach.call(slides[n].querySelectorAll('video'),function(v){
