@@ -257,6 +257,36 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .ms p{font-size:22px;line-height:1.45}
 .ms b{font-size:40px}
 
+
+/* stepped explainer, version 2.2: photos from the working prototype */
+.v22 .mixview{aspect-ratio:16/9}
+.v22 .mixview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.v22 .ask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:500;letter-spacing:.06em;opacity:0;transition:opacity 1.4s ease}
+[data-step="4"] .v22 .ask{opacity:1}
+[data-step="4"] .v22 .mixview,[data-step="5"] .v22 .mixview,[data-step="6"] .v22 .mixview{background:#000}
+.vsteps{display:flex;flex-direction:column}
+.vs{display:grid;grid-template-columns:70px 1fr;padding:7px 12px 9px 20px;border-left:3px solid transparent;opacity:.26;transition:opacity .6s ease,border-color .6s ease}
+.vs b{font-size:38px;font-weight:800;color:var(--lime);line-height:1.1}
+.vs h4{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:2px}
+.vs p{font-size:21px;line-height:1.45;color:var(--mute)}
+[data-step="1"] .v22 img[data-s="1"]{opacity:1}
+[data-step="1"] .vs[data-n="1"]{opacity:1;border-left-color:var(--lime)}
+[data-step="2"] .v22 img[data-s="2"]{opacity:1}
+[data-step="2"] .vs[data-n="2"]{opacity:1;border-left-color:var(--lime)}
+[data-step="2"] .vs[data-n="1"]{opacity:.5}
+[data-step="3"] .v22 img[data-s="3"]{opacity:1}
+[data-step="3"] .vs[data-n="3"]{opacity:1;border-left-color:var(--lime)}
+[data-step="3"] .vs[data-n="1"],[data-step="3"] .vs[data-n="2"]{opacity:.5}
+[data-step="4"] .v22 img[data-s="4"]{opacity:1}
+[data-step="4"] .vs[data-n="4"]{opacity:1;border-left-color:var(--lime)}
+[data-step="4"] .vs[data-n="1"],[data-step="4"] .vs[data-n="2"],[data-step="4"] .vs[data-n="3"]{opacity:.5}
+[data-step="5"] .v22 img[data-s="5"]{opacity:1}
+[data-step="5"] .vs[data-n="5"]{opacity:1;border-left-color:var(--lime)}
+[data-step="5"] .vs[data-n="1"],[data-step="5"] .vs[data-n="2"],[data-step="5"] .vs[data-n="3"],[data-step="5"] .vs[data-n="4"]{opacity:.5}
+[data-step="6"] .v22 img[data-s="6"]{opacity:1}
+[data-step="6"] .vs[data-n="6"]{opacity:1;border-left-color:var(--lime)}
+[data-step="6"] .vs[data-n="1"],[data-step="6"] .vs[data-n="2"],[data-step="6"] .vs[data-n="3"],[data-step="6"] .vs[data-n="4"],[data-step="6"] .vs[data-n="5"]{opacity:.5}
+
 /* prototype video */
 .proto{display:grid;grid-template-columns:1130px 1fr;gap:54px;align-items:start}
 .vid{aspect-ratio:1.75;border-radius:12px;overflow:hidden;border:1px solid #4A4658;background:#000}
@@ -323,7 +353,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   <div id="pupil"><i></i><i></i></div>
 
   <section class="slide cover" data-together>
-    <div class="date" data-a="fade">Nov. 23 2026<br>version 2.1</div>
+    <div class="date" data-a="fade">Nov. 30 2026<br>version 2.2</div>
     <div class="main">
       <h1><div data-split>BLIND</div><div data-split>DESCRIPTION</div></h1>
       <div class="zh" data-a="up">盲描</div>
@@ -591,7 +621,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <section data-topic="3" class="slide" data-steps="5">
-    <h2 class="title" data-a="up">亮起的輪廓</h2>
+    <h2 class="title" data-a="up">亮起的輪廓 <span class="mute">version 2.1</span></h2>
     <div class="body" style="top:226px">
       <div class="mix">
         <div data-a="fade">
@@ -624,6 +654,27 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
           <div class="ms" data-n="3"><b>03</b><div><h4>邊指邊介紹，系統記下路徑</h4><p>參與者拿雷射筆指出每個物件、描繪它的輪廓</p></div></div>
           <div class="ms" data-n="4"><b>04</b><div><h4>熄燈，剛剛畫的路徑亮起</h4><p>只呈現路徑和場景輪廓交集的部分，避免太凌亂</p></div></div>
           <div class="ms" data-n="5"><b>05</b><div><h4>只有符合心盲者設定的輪廓才會出現</h4><p>留下的是場景的骨架；周邊的、裝飾的不出現</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide" data-steps="6">
+    <h2 class="title" data-a="up">亮起的輪廓 <span class="mute">version 2.2</span></h2>
+    <div class="body" style="top:226px">
+      <div class="mix v22">
+        <div data-a="fade">
+          <div class="mixview"><img data-s="1" src="img/v22-1.jpg" alt=""><img data-s="2" src="img/v22-2.jpg" alt=""><img data-s="3" src="img/v22-3.jpg" alt=""><img data-s="5" src="img/v22-5.jpg" alt=""><img data-s="6" src="img/v22-6.jpg" alt=""><div class="ask">你看到了什麼？</div>
+            <div class="lamp"><i></i><span class="on">環境燈：開</span><span class="off">環境燈：關</span></div>
+          </div>
+        </div>
+        <div class="vsteps" data-a="fade">
+          <div class="vs" data-n="1"><b>01</b><div><h4>選取場景</h4><p>選定參與者要面對的實景，用攝影機拍下來</p></div></div>
+          <div class="vs" data-n="2"><b>02</b><div><h4>預先擷取輪廓，圈出每個物件</h4><p>TouchDesigner 自動描出輪廓；我事先圈選每個物件並命名</p></div></div>
+          <div class="vs" data-n="3"><b>03</b><div><h4>開燈：用雷射筆描繪場景</h4><p>參與者拿雷射筆描眼前的東西，系統記下筆畫</p></div></div>
+          <div class="vs" data-n="4"><b>04</b><div><h4>熄燈：「你看到了什麼？」</h4><p>全黑之後浮現問句；他說出記得的物件，我逐一點亮</p></div></div>
+          <div class="vs" data-n="5"><b>05</b><div><h4>顯影</h4><p>只出現「預先擷取的輪廓 ∩ 他描過 ∩ 他記得」；色帶是原本的顏色，物件後方淡淡透出原樣</p></div></div>
+          <div class="vs" data-n="6"><b>06</b><div><h4>顯示原圖對比</h4><p>調暗的原圖淡入：沒描到、沒記得的東西一直都在</p></div></div>
         </div>
       </div>
     </div>
