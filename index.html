@@ -267,6 +267,27 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .pnote p{font-size:28px;line-height:1.5}
 .pnote p+p{margin-top:6px}
 
+/* prototype log: how the reveal look changed */
+.plog{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pl img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-bottom:1px solid var(--line)}
+.pl .in{padding:16px 20px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
+.pl h4{font-size:25px;font-weight:700;line-height:1.3}
+.pl h4 b{color:var(--lime);font-family:"Helvetica Neue",Arial,sans-serif;margin-right:10px}
+.pl dl{display:grid;grid-template-columns:auto;gap:9px}
+.pl dt{font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.pl dd{font-size:20px;line-height:1.45;margin-top:2px}
+.pl .res{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);font-size:19px;line-height:1.4;color:var(--mute)}
+.pl .res.no::before{content:"✕ ";color:#FF7A6B;font-weight:700}
+.pl .res.ok::before{content:"→ ";color:var(--lime);font-weight:700}
+.pl.final{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
+.pl.sum{background:var(--card2)}
+.pl.sum .in{gap:14px;padding:24px 24px 22px}
+.pl.sum h4{font-size:27px;color:var(--lime)}
+.pl.sum li{list-style:none;font-size:20px;line-height:1.45;padding:9px 0;border-top:1px solid var(--line)}
+.pl.sum li:first-child{border-top:0;padding-top:0}
+.pl.sum li b{display:block;font-size:16px;letter-spacing:.08em;color:var(--mute);font-weight:700;margin-bottom:2px}
+
 /* 25 self review */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
 .rev{padding:34px 44px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:286px}
@@ -615,9 +636,33 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         <div class="vid" data-a="blur" data-w="3"><video src="img/td-outline.mp4" muted loop playsinline preload="metadata"></video></div>
         <div class="pnote">
           <div class="pn" data-a="up" data-w="2"><h4>螢幕錄影</h4><p>在 TouchDesigner 中預先擷取畫面輪廓：鏡頭對到的場景即時轉成線條</p></div>
-          <div class="pn" data-a="up" data-w="2"><h4>目前狀態</h4><p>原型已建好，待實測</p></div>
-          <div class="pn" data-a="up"><h4>待確認</h4><p>投影機光線掌握</p><p>參與者的路徑是否可以對到 TD 描繪的輪廓</p></div>
+          <div class="pn" data-a="up" data-w="2"><h4>目前狀態</h4><p>完整流程已可在電腦上操作：拍場景、圈物件、雷射描繪、熄燈、顯影</p><p>顯影方式經過七輪修改後定案（見下兩頁）</p></div>
+          <div class="pn" data-a="up"><h4>待確認</h4><p>接上投影機後的對位與光線掌握</p><p>黑暗中雷射筆追蹤的靈敏度</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">Prototype 記錄：顯影方式怎麼改 <span class="mute">1／2</span></h2>
+    <div class="body" style="top:226px">
+      <div class="plog">
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-1.jpg" alt="雷射路徑 × 塗的範圍"><div class="in"><h4><b>01</b>雷射路徑 × 塗的範圍</h4><dl><div><dt>我要的</dt><dd>只出現「雷射筆畫過 ∩ 事先圈選」的部分，顯示原圖色彩，不要白亮</dd></div><div><dt>TD 關鍵調整</dt><dd>雷射軌跡當遮罩，乘上物件範圍與場景照片；輸出鋪真正的黑底</dd></div></dl><p class="res no">露出的是一大塊塗抹範圍，不是輪廓</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-2.jpg" alt="選到的是「線稿」"><div class="in"><h4><b>02</b>選到的是「線稿」</h4><dl><div><dt>我要的</dt><dd>物件 ＝ 我塗到的範圍裡 TD 自動描出的線，不是滑鼠塗的那一坨</dd></div><div><dt>TD 關鍵調整</dt><dd>Edge TOP 的線稿 × 物件範圍 × 雷射軌跡；全場再疊一層淡灰線稿</dd></div></dl><p class="res no">灰線太雜，選到的線又細又碎</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-3.jpg" alt="一圈大輪廓"><div class="in"><h4><b>03</b>一圈大輪廓</h4><dl><div><dt>我要的</dt><dd>要「大輪廓」不要小面積；圈選不準時取中間值</dd></div><div><dt>TD 關鍵調整</dt><dd>GrabCut 把塗的範圍貼到物件邊界，只取最外一圈；雷射描到三成就顯示整圈；拿掉灰線</dd></div></dl><p class="res no">只剩外框，看不出是什麼物件</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-4.jpg" alt="色帶輪廓"><div class="in"><h4><b>04</b>色帶輪廓</h4><dl><div><dt>我要的</dt><dd>沿物件主要邊緣的色帶，帶內是原圖顏色、中間留黑；要細</dd></div><div><dt>TD 關鍵調整</dt><dd>提高輪廓簡化只留大邊緣，Blur ＋ Threshold 把線加粗成帶再乘原圖（簡化 14／門檻 0.22／帶寬 7）</dd></div></dl><p class="res ok">方向對了，但毛茸茸的物件太零碎</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">Prototype 記錄：顯影方式怎麼改 <span class="mute">2／2</span></h2>
+    <div class="body" style="top:226px">
+      <div class="plog">
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-5.jpg" alt="顯示原圖對比"><div class="in"><h4><b>05</b>顯示原圖對比</h4><dl><div><dt>我要的</dt><dd>按一下看到調暗的原圖，上面疊最終輪廓並稍微調亮</dd></div><div><dt>TD 關鍵調整</dt><dd>Cross TOP 在「只有輪廓」與「原圖 35% ＋ 輪廓 ×1.5」之間淡入淡出</dd></div></dl><p class="res ok">保留，做成獨立按鈕</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-6.jpg" alt="細線稿"><div class="in"><h4><b>06</b>細線稿</h4><dl><div><dt>我要的</dt><dd>細線、鱷魚不能零碎要看得出是什麼、顏色接近實際色調不要白亮</dd></div><div><dt>TD 關鍵調整</dt><dd>GrabCut 外輪廓整圈 ＋ Canny 內部線濾掉短線；線色取物件的局部平均色</dd></div></dl><p class="res no">直接變成手繪圖，不是我要的</p></div></div>
+        <div class="pl final" data-a="up" data-w="1.5"><img src="img/proto-7.jpg" alt="色帶 ＋ 淡淡的原樣"><div class="in"><h4><b>07</b>色帶 ＋ 淡淡的原樣</h4><dl><div><dt>我要的</dt><dd>回到色帶輪廓，顯影時把物件後方的顏色淡淡顯示出來</dd></div><div><dt>TD 關鍵調整</dt><dd>物件範圍（GrabCut、柔邊）× 原圖 × 22%，色帶的位置讓給色帶</dd></div></dl><p class="res ok">定案，維持這樣</p></div></div>
+        <div class="pl sum" data-a="pop"><div class="in"><h4>目前定案</h4><ul><li><b>顯影條件</b>事先掃描的輪廓 ∩ 雷射描過 ∩ 他說記得</li><li><b>容錯</b>雷射描到該物件三成以上，就顯示整個物件</li><li><b>雷射追蹤</b>亮度門檻 → frame difference，再把光點連成筆畫；大面積的變動視為人在動，不記錄</li><li><b>另一個版本</b>刮開版：熄燈後才用雷射筆刮開黑幕，待實測</li></ul></div></div>
       </div>
     </div>
   </section>
