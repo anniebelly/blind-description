@@ -135,6 +135,20 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .pivot .now h3{color:var(--lime)}
 .pivot .now p{font-weight:700}
 .pivot .conn{width:190px;margin:0 22px}
+.pivot.p3{margin-top:120px}
+.pivot.p3 .box{padding:32px 36px 38px;min-height:400px}
+.pivot.p3 .box h3{font-size:32px;margin-bottom:8px}
+.pivot.p3 .box h3+.pv{display:block;font-size:40px;font-weight:700;margin-bottom:22px}
+.pivot.p3 .box p{font-size:29px;line-height:1.6}
+.pivot.p3 .conn{width:84px;margin:0 12px}
+/* version 2.3 flow: text only */
+.flow23{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.flow23 .fs{padding:30px 34px 34px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:270px}
+.flow23 .fs b{display:block;font-size:44px;font-weight:800;color:var(--lime);line-height:1;margin-bottom:16px;font-family:"Helvetica Neue",Arial,sans-serif}
+.flow23 .fs h4{font-size:31px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.flow23 .fs p{font-size:24px;line-height:1.55;color:var(--mute)}
+.flow23 .fs.dark{background:#0B0A10}
+.flow23 .fs.end{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
 
 /* 9 */
 .q h4{font-size:32px;font-weight:700;color:var(--lime);margin-bottom:8px}
@@ -353,7 +367,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   <div id="pupil"><i></i><i></i></div>
 
   <section class="slide cover" data-together>
-    <div class="date" data-a="fade">Nov. 30 2026<br>version 2.2</div>
+    <div class="date" data-a="fade">Dec. 07 2026<br>version 2.3</div>
     <div class="main">
       <h1><div data-split>BLIND</div><div data-split>DESCRIPTION</div></h1>
       <div class="zh" data-a="up">盲描</div>
@@ -520,12 +534,14 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <section data-topic="3" class="slide">
-    <h2 class="title" data-a="up">PIVOT：從「做數據」轉向「讓人感知」</h2>
+    <h2 class="title" data-a="up">PIVOT：兩次轉向</h2>
     <div class="body">
-      <div class="pivot">
-        <div class="box" data-a="up" data-w="2.5"><h3>上一版</h3><p>以 2021 年的研究為資料基礎，<br>把統計結果做成 1:50 劇場模型</p></div>
-        <div class="conn" data-a="wipe" data-w="2.5" style="animation-duration:.9s"></div>
-        <div class="box now" data-a="pop"><h3>這一版</h3><p>論文退為靈感；用 1:1 的生活角落、雷射筆與投影，讓觀眾親身經歷「知道，但看不到」</p></div>
+      <div class="pivot p3">
+        <div class="box" data-a="up" data-w="2"><h3>原本</h3><span class="pv">呈現數據</span><p>以 2021 年的研究為資料基礎，把統計結果做成 1:50 劇場模型</p></div>
+        <div class="conn" data-a="wipe" data-w="2" style="animation-duration:.9s"></div>
+        <div class="box" data-a="up" data-w="2"><h3>第一次 Pivot</h3><span class="pv">模擬心盲</span><p>論文退為靈感；用 1:1 的生活角落、雷射筆與投影，讓觀眾親身經歷「知道，但看不到」</p></div>
+        <div class="conn" data-a="wipe" data-w="2" style="animation-duration:.9s"></div>
+        <div class="box now" data-a="pop"><h3>第二次 Pivot</h3><span class="pv">察覺自己的遺忘</span><p>不再模擬他人的經驗。觀眾在黑暗中憑記憶描出剛看過的場景，再對照實景，親眼看見自己的心像遺落了多少</p></div>
       </div>
     </div>
   </section>
@@ -681,14 +697,28 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   </section>
 
   <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">亮起的輪廓 <span class="mute">version 2.3</span></h2>
+    <div class="body" style="top:226px">
+      <div class="flow23">
+        <div class="fs" data-a="up" data-w="1.2"><b>01</b><h4>選定場景，投影機對位</h4><p>攝影機和投影機固定在一起對準場景；自動校正，讓投影 1:1 貼合實景</p></div>
+        <div class="fs" data-a="up" data-w="1.2"><b>02</b><h4>拍下場景，預先擷取輪廓</h4><p>TouchDesigner 自動描出輪廓，不需事先圈選物件</p></div>
+        <div class="fs" data-a="up" data-w="1.2"><b>03</b><h4>開燈：參與者觀察場景</h4><p>只是看；此時投影機全黑</p></div>
+        <div class="fs dark" data-a="up" data-w="1.2"><b>04</b><h4>熄燈，拉起黑布</h4><p>場景被遮住，參與者面對一片全黑</p></div>
+        <div class="fs dark" data-a="up" data-w="1.2"><b>05</b><h4>用雷射筆畫出記得的東西</h4><p>在黑布上塗；塗到的地方，即時浮現那裡的輪廓與底色</p></div>
+        <div class="fs end" data-a="up" data-w="1.2"><b>06</b><h4>拉開黑布</h4><p>浮現的輪廓直接投影在後面的實景上；沒塗到的部分留在黑暗裡</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide">
     <h2 class="title" data-a="up">Prototype 進度</h2>
     <div class="body" style="top:226px">
       <div class="proto">
         <div class="vid" data-a="blur" data-w="3"><video src="img/td-outline.mp4" muted loop playsinline preload="metadata"></video></div>
         <div class="pnote">
           <div class="pn" data-a="up" data-w="2"><h4>螢幕錄影</h4><p>在 TouchDesigner 中預先擷取畫面輪廓：鏡頭對到的場景即時轉成線條</p></div>
-          <div class="pn" data-a="up" data-w="2"><h4>目前狀態</h4><p>完整流程已可在電腦上操作：拍場景、圈物件、雷射描繪、熄燈、顯影</p><p>顯影方式經過七輪修改後定案（見下兩頁）</p></div>
-          <div class="pn" data-a="up"><h4>待確認</h4><p>接上投影機後的對位與光線掌握</p><p>黑暗中雷射筆追蹤的靈敏度</p></div>
+          <div class="pn" data-a="up" data-w="2"><h4>目前狀態</h4><p>version 2.3（刮開版）已接上投影機：自動對位、拍場景、熄燈、雷射刮開、原圖對比</p><p>修改過程見後面四頁的記錄</p></div>
+          <div class="pn" data-a="up"><h4>待確認</h4><p>全暗、掛上黑布後，雷射筆追蹤的靈敏度</p><p>前景物件的對位、黑布上的焦距</p></div>
         </div>
       </div>
     </div>
@@ -714,6 +744,30 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         <div class="pl" data-a="up" data-w="1.5"><img src="img/proto-6.jpg" alt="細線稿"><div class="in"><h4><b>06</b>細線稿</h4><dl><div><dt>我要的</dt><dd>細線、鱷魚不能零碎要看得出是什麼、顏色接近實際色調不要白亮</dd></div><div><dt>TD 關鍵調整</dt><dd>GrabCut 外輪廓整圈 ＋ Canny 內部線濾掉短線；線色取物件的局部平均色</dd></div></dl><p class="res no">直接變成手繪圖，不是我要的</p></div></div>
         <div class="pl final" data-a="up" data-w="1.5"><img src="img/proto-7.jpg" alt="色帶 ＋ 淡淡的原樣"><div class="in"><h4><b>07</b>色帶 ＋ 淡淡的原樣</h4><dl><div><dt>我要的</dt><dd>回到色帶輪廓，顯影時把物件後方的顏色淡淡顯示出來</dd></div><div><dt>TD 關鍵調整</dt><dd>物件範圍（GrabCut、柔邊）× 原圖 × 22%，色帶的位置讓給色帶</dd></div></dl><p class="res ok">定案，維持這樣</p></div></div>
         <div class="pl sum" data-a="pop"><div class="in"><h4>目前定案</h4><ul><li><b>顯影條件</b>事先掃描的輪廓 ∩ 雷射描過 ∩ 他說記得</li><li><b>容錯</b>雷射描到該物件三成以上，就顯示整個物件</li><li><b>雷射追蹤</b>亮度門檻 → frame difference，再把光點連成筆畫；大面積的變動視為人在動，不記錄</li><li><b>另一個版本</b>刮開版：熄燈後才用雷射筆刮開黑幕，待實測</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">Prototype 記錄：刮開版與投影對位 <span class="mute">1／2</span></h2>
+    <div class="body" style="top:226px">
+      <div class="plog">
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/p23-1.jpg" alt="投影 1:1 貼合實景"><div class="in"><h4><b>01</b>投影 1:1 貼合實景</h4><dl><div><dt>我要的</dt><dd>到現場選定一個景，投影機直接把畫面投在實景上，完全貼合</dd></div><div><dt>TD 關鍵調整</dt><dd>投影機打 20 個白點，攝影機找出每個點落在哪，算出兩者的對應（homography），輸出前先轉成投影機的座標</dd></div></dl><p class="res ok">牆面與櫃子實測偏移 0 像素；前景物件待暗室確認</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/p23-2.jpg" alt="刮開處＝輪廓＋暗原圖"><div class="in"><h4><b>02</b>刮開處＝輪廓＋暗原圖</h4><dl><div><dt>我要的</dt><dd>刮出來的效果要和記憶版最後的視覺一樣：細線 highlight，後面襯著暗暗的原圖</dd></div><div><dt>TD 關鍵調整</dt><dd>（色帶 ＋ 原圖 × 22%）× 雷射刮開的範圍（帶寬 7）</dd></div></dl><p class="res no">還是看不出是什麼東西</p></div></div>
+        <div class="pl final" data-a="up" data-w="1.5"><img src="img/p23-3.jpg" alt="線更細、底色更亮"><div class="in"><h4><b>03</b>線更細、底色更亮</h4><dl><div><dt>我要的</dt><dd>白色輪廓線更細，物件的底色更明顯</dd></div><div><dt>TD 關鍵調整</dt><dd>帶寬 7 → 3 → 2；原圖亮度 22% → 50% → 65%</dd></div></dl><p class="res ok">定案</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/p23-4.jpg" alt="筆刷縮小"><div class="in"><h4><b>04</b>筆刷縮小</h4><dl><div><dt>我要的</dt><dd>雷射筆塗的範圍小一點，現在的 1/10 就好</dd></div><div><dt>TD 關鍵調整</dt><dd>筆刷半徑 34 → 4；光點之間連成筆畫</dd></div></dl><p class="res ok">塗過的痕跡變成線，留得下「怎麼塗」的樣子</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="3" class="slide">
+    <h2 class="title" data-a="up">Prototype 記錄：刮開版與投影對位 <span class="mute">2／2</span></h2>
+    <div class="body" style="top:226px">
+      <div class="plog">
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/p23-5.jpg" alt="雷射偵測"><div class="in"><h4><b>05</b>雷射偵測</h4><dl><div><dt>我要的</dt><dd>雷射要更靈敏，深色物件上也刮得開</dd></div><div><dt>TD 關鍵調整</dt><dd>改成和最近半秒的平均畫面比：變亮又變綠才算；拿掉「綠色亮度 > 50%」，門檻 0.22 → 0.16</dd></div></dl><p class="res no">亮室下雷射訊號 0.11–0.14，只比雜訊 0.06–0.08 高一點；門檻再降，條紋袋就被誤判（紅點）</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/p23-6.jpg" alt="黑布"><div class="in"><h4><b>06</b>黑布</h4><dl><div><dt>我要的</dt><dd>熄燈後在場景前約 50 公分拉一塊黑布，在布上塗；拉開後亮線貼合後面的場景</dd></div><div><dt>TD 關鍵調整</dt><dd>對位在沒有布的時候做；關掉投影機的自動對焦與自動梯形校正，布拉上、拉開都不重新校正</dd></div></dl><p class="res ok">流程定案，待掛布實測</p></div></div>
+        <div class="pl sum" data-a="pop"><div class="in"><h4>目前定案</h4><ul><li><b>敘事</b>不再模擬心盲；改成「每個人其實都忘記了很多東西」</li><li><b>顯影條件</b>事先擷取的輪廓 ∩ 他在黑暗中塗到的地方</li><li><b>視覺</b>帶寬 2 的輪廓線 ＋ 65% 亮度的原圖</li><li><b>對位</b>換場地或動到機器，按一次自動校正（約 12 秒）</li></ul></div></div>
+        <div class="pl sum" data-a="pop"><div class="in"><h4>待實測</h4><ul><li><b>雷射</b>全暗＋黑布上，1 mW 雷射的光點夠不夠亮</li><li><b>對位</b>前景物件、參與者站位造成的偏差</li><li><b>焦距</b>布在場景前 50 公分，布上的線會軟多少</li><li><b>誤判</b>投影出來的畫面、拉布的動作會不會被當成雷射</li></ul></div></div>
       </div>
     </div>
   </section>
