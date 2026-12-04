@@ -207,17 +207,26 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 .setup{display:block;width:100%}
 .setups figcaption{font-size:26px;margin-top:12px}
 .setups figure.late{opacity:0;transition:opacity .9s ease}
-[data-step="2"] .setups figure.late{opacity:1}
+[data-step="2"] .setups figure.late,[data-step="3"] .setups figure.late{opacity:1}
 .setups figcaption b{color:var(--lime);margin-right:14px}
 .setup .ov-on{opacity:.36}.setup .ov-off{opacity:0}
 .setup.off .ov-on{opacity:0}.setup.off .ov-off{opacity:.87}
-.setup .proj-full{opacity:.62}.setup.off .proj-full{opacity:.06}
+.setup .proj-full{opacity:0}
 .setup .proj-frag{opacity:0}.setup.off .proj-frag{opacity:1}
-.setup .beam{opacity:.09}.setup.off .beam{opacity:.06}
+.setup .beam{opacity:0}.setup.off .beam{opacity:.06}
+.setup .lz-beam,.setup .lz-dot{opacity:0;transition:opacity .6s ease}
+.setup.off .lz-beam{opacity:.85}.setup.off .lz-dot{opacity:1}
+.setup .cloth,.setup .cloth-edge,.setup .mk7{opacity:0}
+.setup.off .cloth,.setup.off .cloth-edge,.setup.off .mk7{opacity:1;transition:transform 1.8s cubic-bezier(.6,0,.2,1),opacity .8s ease}
+[data-step="3"] .setup.off .cloth,[data-step="3"] .setup.off .cloth-edge{transform:translateX(1800px)}
+[data-step="3"] .setup.off .mk7,[data-step="3"] .setup.off .lz-beam,[data-step="3"] .setup.off .lz-dot{opacity:0}
+.setups figcaption .c3{display:none}
+[data-step="3"] .setups figcaption .c2{display:none}
+[data-step="3"] .setups figcaption .c3{display:inline}
 .setup.off .lampglow{opacity:0}
 .setup .mk circle{fill:#4FE3FF;stroke:#14121A;stroke-width:4}
 .setup .mk text{font-size:44px;font-weight:800;fill:#14121A;text-anchor:middle}
-.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 34px;list-style:none;margin:0 0 20px;font-size:24px;line-height:1.35}
+.legend{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 30px;list-style:none;margin:0 0 20px;font-size:24px;line-height:1.35}
 .legend li{display:flex;gap:12px;align-items:center}
 .legend li b{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#14121A;display:grid;place-items:center;font-size:20px;font-weight:800}
 
@@ -546,16 +555,17 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
-  <section data-topic="3" class="slide" data-steps="2">
+  <section data-topic="3" class="slide" data-steps="3">
     <h2 class="title" data-a="up">Setting：現場環境示意</h2>
     <div class="body" style="top:222px">
       <ol class="legend" data-a="up">
         <li><b>1</b>實景：1:1 的生活角落</li>
-        <li><b>2</b>小米 L1 投影機（黑）：把輪廓投回實景</li>
-        <li><b>3</b>iPhone／攝影機：架在投影機旁拍雷射點</li>
-        <li><b>4</b>筆電：TouchDesigner 擷取輪廓、記下路徑</li>
-        <li><b>5</b>受試者：站在光路旁，手持綠光雷射筆</li>
-        <li><b>6</b>環境燈：開燈時介紹，關燈後只剩投影</li>
+        <li><b>2</b>投影機：把輪廓 1:1 投回實景</li>
+        <li><b>3</b>Webcam：固定在投影機上</li>
+        <li><b>4</b>筆電：TouchDesigner</li>
+        <li><b>5</b>參與者：手持綠光雷射筆</li>
+        <li><b>6</b>環境燈：觀察時開，之後全暗</li>
+        <li><b>7</b>黑布：熄燈後拉起，畫完拉開</li>
       </ol>
       <div class="setups">
         <figure data-a="blur" data-w="3">
@@ -573,6 +583,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
               <rect y="346" width="2200" height="1154" fill="#CCCCCA"/>
               <image href="img/scene.jpg" x="519" y="0" width="1162" height="1022"/>
               <rect x="1538" y="998" width="150" height="26" fill="#CCCCCA"/>
+              <!-- black cloth, pulled across in front of the scene after lights-off -->
+              <g class="cloth"><rect x="470" y="14" width="1260" height="1030" fill="#000"/></g>
               <!-- ambient lamp -->
               <circle class="lampglow" cx="250" cy="500" r="420" fill="url(#g-lamp)"/>
               <ellipse cx="250" cy="1180" rx="62" ry="15" fill="#333" stroke="#000" stroke-width="3"/>
@@ -590,12 +602,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
               <rect x="925" y="1182" width="150" height="150" rx="14" fill="#18181A" stroke="#000" stroke-width="3"/>
               <path d="M952 1218H1048M952 1236H1048M952 1254H1048M952 1272H1048" stroke="#3A3A3E" stroke-width="5" stroke-linecap="round"/>
               <circle cx="1000" cy="1304" r="6" fill="#3A3A3E"/>
-              <!-- iPhone on a tripod, next to the projector -->
-              <path d="M1210 1240L1150 1500M1210 1240L1272 1500M1210 1240L1216 1500" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-              <path d="M1210 1245V1150" stroke="#1A1A1A" stroke-width="13"/>
-              <rect x="1140" y="1084" width="140" height="70" rx="13" fill="#101012" stroke="#000" stroke-width="3"/>
-              <rect x="1149" y="1093" width="32" height="32" rx="9" fill="#232327"/>
-              <circle cx="1158" cy="1102" r="6" fill="#050505"/><circle cx="1172" cy="1116" r="6" fill="#050505"/><circle cx="1158" cy="1116" r="6" fill="#050505"/>
+              <!-- webcam fixed on top of the projector -->
+              <rect x="962" y="1112" width="76" height="40" rx="12" fill="#101012" stroke="#000" stroke-width="3"/>
+              <circle cx="1000" cy="1132" r="12" fill="#232327"/><circle cx="1000" cy="1132" r="5" fill="#4FE3FF"/>
               <!-- participant, back view, off the beam -->
               <ellipse cx="1880" cy="1462" rx="200" ry="28" fill="none" stroke="#7FA800" stroke-width="5" stroke-dasharray="16 12"/>
               <rect x="1800" y="1050" width="68" height="450" rx="20" fill="#2F3138" stroke="#000" stroke-width="3"/>
@@ -611,6 +620,12 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
               <!-- light state -->
               <rect class="ov-on" width="2200" height="1500" fill="#2A1C08"/>
               <rect class="ov-off" width="2200" height="1500" fill="#000"/>
+              <g class="cloth-edge" fill="none" stroke-linecap="round">
+                <path d="M430 14H1770" stroke="#8A869C" stroke-width="7"/>
+                <path d="M470 14V1044M1730 14V620M1730 830V1044M470 1044Q790 1062 1100 1044T1730 1044" stroke="#5E5A70" stroke-width="5"/>
+                <path d="M640 30V1030M830 30V1036M1020 30V1030M1210 30V1036M1400 30V1030M1570 30V1034" stroke="#2A2833" stroke-width="5"/>
+                <g fill="#8A869C" stroke="none"><circle cx="520" cy="14" r="9"/><circle cx="760" cy="14" r="9"/><circle cx="1000" cy="14" r="9"/><circle cx="1240" cy="14" r="9"/><circle cx="1480" cy="14" r="9"/><circle cx="1690" cy="14" r="9"/></g>
+              </g>
               <path class="beam" d="M1000 1152L600 1010L640 60H1620L1640 1010Z" fill="url(#g-beam)"/>
               <ellipse cx="1000" cy="1152" rx="34" ry="9" fill="#fff" opacity=".85"/>
               <image class="proj-full" href="img/scene-edges.png" x="519" y="0" width="1162" height="1022"/>
@@ -620,17 +635,18 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
               <!-- numbered markers -->
               <g class="mk"><circle cx="1560" cy="110" r="34"/><text x="1560" y="126">1</text></g>
               <g class="mk"><circle cx="868" cy="1160" r="34"/><text x="868" y="1176">2</text></g>
-              <g class="mk"><circle cx="1330" cy="1080" r="34"/><text x="1330" y="1096">3</text></g>
+              <g class="mk"><circle cx="1110" cy="1110" r="34"/><text x="1110" y="1126">3</text></g>
               <g class="mk"><circle cx="600" cy="1290" r="34"/><text x="600" y="1306">4</text></g>
               <g class="mk"><circle cx="2040" cy="480" r="34"/><text x="2040" y="496">5</text></g>
               <g class="mk"><circle cx="390" cy="410" r="34"/><text x="390" y="426">6</text></g>
+              <g class="mk mk7"><circle cx="560" cy="130" r="34"/><text x="560" y="146">7</text></g>
             </svg>
           </div>
-          <figcaption><b>燈開著</b>投影淡淡地打在實際景物上</figcaption>
+          <figcaption><b>開燈</b>參與者觀察場景，投影機全黑</figcaption>
         </figure>
         <figure class="late">
           <div class="setbox" id="setB"></div>
-          <figcaption><b>關燈後</b>輪廓線亮起</figcaption>
+          <figcaption><span class="c2"><b>熄燈，拉起黑布</b>用雷射筆在布上畫出記得的東西</span><span class="c3"><b>拉開黑布</b>畫出的輪廓直接落在後面的實景上</span></figcaption>
         </figure>
       </div>
     </div>
@@ -823,8 +839,8 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     var a=document.querySelector('#setA svg'), b=document.getElementById('setB');
     if(!a||!b) return;
     var c=a.cloneNode(true); c.classList.add('off'); b.appendChild(c);
-    // lights-on picture: the laser dot keeps wandering over the scene while the participant describes it
-    var path=a.querySelector('#sp'), beam=a.querySelector('.lz-beam'), dot=a.querySelector('.lz-dot');
+    // dark picture: the laser dot keeps wandering over the cloth while the participant draws what they remember
+    var path=c.querySelector('#sp'), beam=c.querySelector('.lz-beam'), dot=c.querySelector('.lz-dot');
     var len=path.getTotalLength(), slide=a.closest('.slide');
     (function tick(now){
       if(slide.classList.contains('active')){
