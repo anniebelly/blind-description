@@ -1,10 +1,10 @@
 # 盲描 Blind Description
 
-一件關於心盲症（aphantasia）的實驗媒體作品，目前還在發想階段。這個 repo 一邊放課堂 proposal 用的動態簡報，一邊記錄作品 **[到目前為止的迭代過程](ITERATIONS.md)**。
+一件關於心盲症（aphantasia）的實驗媒體作品，2026 年 12 月 21 日完成正式呈現。這個 repo 是完整的作品檔案：動態簡報（從概念、研究、prototype 到正式呈現的紀錄），以及 **[迭代過程](ITERATIONS.md)**。
 
-> 在 1:1 的生活角落裡，讓觀眾先察覺自己腦中的畫面，再面對它的退場。
+> 在 1:1 的生活角落裡，參與者在黑暗中憑記憶刮出剛看過的場景，再對照實景，看見自己記得多少。
 
-<img src="img/scene-photo.jpg" width="100%" alt="選取的實景：一個真實的生活角落">
+<img src="img/space-after.jpg" width="100%" alt="正式呈現的場景：搭建完成的生活角落">
 
 <br>
 
@@ -12,10 +12,10 @@
 
 | 項目 | 狀態 |
 |---|---|
-| 作品 | 發想中，尚未實作完成 |
-| 簡報 | 第 2.1 版，共 21 頁，線上版：<https://blind-description.vercel.app> |
-| 原型 | TouchDesigner 已能預先擷取場景輪廓，其餘待實測 |
-| 最後更新 | 2026-11-22 |
+| 作品 | 已完成，2026-12-21 正式呈現（NYCU 應用藝術研究所「實驗媒體藝術與設計」期末） |
+| 簡報 | 完整版，共 34 頁，線上版：<https://blind-description.vercel.app> |
+| 系統 | TouchDesigner：投影機與鏡頭自動對位、雷射筆追蹤、逐物件刮開 |
+| 最後更新 | 2026-12-31 |
 
 <br>
 
@@ -23,15 +23,30 @@
 
 作品起於一位心盲的朋友在聊天時的反問：「所以你腦中有畫面？」
 
-觀眾站在一個真實尺度的生活角落前，燈開著的時候拿綠光雷射筆邊指邊介紹眼前的東西；熄燈之後，只有剛才雷射筆劃過、而且符合心盲者設定的輪廓會亮起來。講過、指過的東西不一定留得下來。
+1. 開燈：參與者看一個真實尺度的生活角落
+2. 熄燈，黑幕蓋上：場景被遮住
+3. 參與者說出記得的物件，用綠光雷射筆在黑幕上刮；說得出名字、而且光掃到的位置，輪廓才會出現
+4. 黑幕拉開：刮出的輪廓疊回真實物件上，亮的是記得的，暗的是沒記得的
 
-流程分五步，簡報的「亮起的輪廓」那一頁可以逐步點開：
+簡報最後一章「正式呈現」有空間的 before / after、測量與搭建、prototype 影片與現場紀錄。
 
-1. 選取場景
-2. 預先擷取場景輪廓
-3. 邊指邊介紹，系統記下路徑
-4. 熄燈，剛剛畫的路徑亮起
-5. 只有符合心盲者設定的輪廓才會出現
+<br>
+
+## 研究基礎與出處
+
+本作品建立在下列研究之上，特別是 Bainbridge 等人（2021）的畫圖實驗（第一作者現主持芝加哥大學 Brain Bridge Lab）：
+
+- Bainbridge, W. A., Pounder, Z., Eardley, A. F., & Baker, C. I. (2021). Quantifying aphantasia through drawing: Those without visual imagery show deficits in object but not spatial memory. *Cortex, 135*, 159–172. <https://doi.org/10.1016/j.cortex.2020.11.014>
+- Zeman, A., Dewar, M., & Della Sala, S. (2015). Lives without imagery – Congenital aphantasia. *Cortex, 73*, 378–380. <https://doi.org/10.1016/j.cortex.2015.05.019>
+- Dance, C. J., Ipser, A., & Simner, J. (2022). The prevalence of aphantasia (imagery weakness) in the general population. *Consciousness and Cognition, 97*, 103243. <https://doi.org/10.1016/j.concog.2021.103243>
+
+**沿用的**：「先看一個場景，再憑記憶重現」的作業結構；以物件為單位判斷記得與否。
+
+**我改變的**：照片 → 1:1 實體空間；畫圖 → 說出名稱並用雷射筆刮開；線上評分 → 現場直接對照實景；比較兩組人 → 每位參與者檢視自己。
+
+**聲明**：這是藝術創作上的轉化，不是該研究的重現（replication）或延伸實驗；現場沒有收集或分析資料，結果不構成科學結論。作品與原作者及其實驗室沒有合作或背書關係。
+
+**圖像**：簡報中的三張室內照片與物件標註（`img/kitchen*`、`img/living*`、`img/bedroom*`）取自 Bainbridge 等人公開於 OSF 的資料（<https://osf.io/cahyd>），著作權屬原作者，此處僅為說明與評論而引用。其餘照片與影片為作者拍攝。
 
 <br>
 

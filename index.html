@@ -368,6 +368,38 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
 #num{position:absolute;right:40px;bottom:26px;font-size:20px;color:var(--mute);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 #hint{position:absolute;left:40px;bottom:26px;font-size:20px;color:var(--mute);animation:hint 6s ease forwards}
 @keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
+
+/* ---- final presentation record ---- */
+.ba{display:grid;grid-template-columns:1fr 1fr 70px 1.12fr;gap:26px;align-items:start}
+.ba figure img{width:100%;height:540px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.ba figcaption{margin-top:16px}
+.ba h3{font-size:34px;font-weight:700}
+.ba h3 b{color:var(--lime);font-family:"Helvetica Neue",Arial,sans-serif;margin-right:12px;font-size:26px;letter-spacing:.1em}
+.ba p{font-size:24px;line-height:1.5;color:var(--mute);margin-top:6px}
+.ba .conn{width:70px;margin-top:263px}
+.msr{display:grid;grid-template-columns:600px 1fr;gap:48px;align-items:start}
+.msr figure img{width:100%;height:630px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.msr figcaption{font-size:22px;color:var(--mute);margin-top:12px}
+.msr .flow23{grid-template-columns:repeat(2,1fr);gap:20px}
+.msr .flow23 .fs{min-height:0;padding:22px 28px 24px}
+.msr .flow23 .fs b{font-size:34px;margin-bottom:10px}
+.msr .flow23 .fs h4{font-size:28px;margin-bottom:6px}
+.msr .flow23 .fs p{font-size:22px}
+.vid.full{aspect-ratio:16/9}
+.vid.full video{object-fit:contain}
+.plog.show .pl img{aspect-ratio:4/3;object-position:62% 50%}
+.plog.show .pl h4{font-size:30px}
+.plog.show .pl p{font-size:22px;line-height:1.5;color:var(--ink)}
+.basis{display:grid;grid-template-columns:1.08fr 1fr;gap:54px;align-items:start}
+.basis h4{font-size:24px;font-weight:700;color:var(--lime);letter-spacing:.06em;margin-bottom:6px}
+.basis .bk{padding:16px 0 18px;border-top:1px solid var(--line)}
+.basis .bk:first-child{border-top:0;padding-top:0}
+.basis p,.basis li{font-size:23px;line-height:1.55}
+.basis .refs li{list-style:none;padding:12px 0;border-top:1px solid var(--line);font-size:21px;line-height:1.5}
+.basis .refs li:first-child{border-top:0;padding-top:0}
+.basis .refs i{font-style:italic}
+.basis .refs span{color:var(--mute);word-break:break-all}
+.credit{position:absolute;left:86px;right:86px;bottom:84px;font-size:19px;color:var(--mute);letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){#pupil i{animation:none;opacity:.6}.active [data-a]{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
@@ -376,7 +408,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
   <div id="pupil"><i></i><i></i></div>
 
   <section class="slide cover" data-together>
-    <div class="date" data-a="fade">Dec. 07 2026<br>version 2.3</div>
+    <div class="date" data-a="fade">Dec. 21 2026<br>final</div>
     <div class="main">
       <h1><div data-split>BLIND</div><div data-split>DESCRIPTION</div></h1>
       <div class="zh" data-a="up">盲描</div>
@@ -393,7 +425,9 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
       <div class="conn" data-a="wipe"></div>
       <div class="node" data-a="pop"><h3>重要心盲實驗</h3><p>Brain Bridge Lab 用畫圖量化心盲 (2021)</p></div>
       <div class="conn" data-a="wipe"></div>
-      <div class="node" data-a="pop"><h3>作品形式</h3><p>呈現方式與邏輯</p><p>Media 使用</p><p>自我評估</p></div>
+      <div class="node" data-a="pop"><h3>作品形式</h3><p>呈現方式與邏輯</p><p>Prototype 記錄</p></div>
+      <div class="conn" data-a="wipe"></div>
+      <div class="node" data-a="pop"><h3>正式呈現</h3><p>空間、搭建、紀錄</p><p>研究基礎與出處</p></div>
     </div>
   </section>
 
@@ -482,6 +516,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         <figure data-a="blur"><img src="img/bedroom.jpg" alt="臥室"><figcaption><h3>臥室</h3><p>約 30 個標註物件</p></figcaption></figure>
       </div>
     </div>
+    <p class="credit" data-a="fade">照片：Bainbridge, Pounder, Eardley &amp; Baker (2021) 的實驗刺激，取自作者公開於 OSF 的資料（osf.io/cahyd）。</p>
   </section>
 
   <section data-topic="2" class="slide">
@@ -511,6 +546,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         <figure><img data-a="blur" data-w="2" src="img/bedroom-map.jpg" alt="臥室"><figcaption><h3 data-a="up">臥室</h3><p data-a="up">主角：床 97%、床柱 60%</p><p class="d" data-a="up">差最多：盆栽 16% 對 41%</p></figcaption></figure>
       </div>
     </div>
+    <p class="credit" data-a="fade">照片、物件標註與原始評分：Bainbridge, Pounder, Eardley &amp; Baker (2021)，作者公開於 OSF 的資料（osf.io/cahyd）。百分比為我依公開資料整理。</p>
   </section>
 
   <section data-topic="2" class="slide">
@@ -536,6 +572,7 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
         </div>
       </div>
     </div>
+    <p class="credit" data-a="fade">照片與受試者回饋：Bainbridge, Pounder, Eardley &amp; Baker (2021)。</p>
   </section>
 
   <section data-topic="3" class="slide divider">
@@ -811,11 +848,108 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Ne
     </div>
   </section>
 
+  <section data-topic="4" class="slide divider">
+    <div class="dv"><div class="dv-n" data-a="blur" data-w="2">05</div><div class="dv-line" data-a="wipe" data-w="2"></div><h2 class="dv-t" data-split>正式呈現</h2></div>
+  </section>
+
+  <section data-topic="4" class="slide">
+    <h2 class="title" data-a="up">空間：Before → After</h2>
+    <div class="body" style="top:226px">
+      <div class="ba">
+        <figure data-a="blur" data-w="2"><img src="img/space-before-1.jpg" alt="空的教室角落，在地上貼紅色膠帶"><figcaption><h3><b>BEFORE</b>選定的角落</h3><p>教室裡一面木格柵牆。先在地上用紅色膠帶貼出場景的範圍。</p></figcaption></figure>
+        <figure data-a="blur" data-w="2"><img src="img/space-before-2.jpg" alt="沿著量好的寬度貼出地面標線"><figcaption><h3><b>BEFORE</b>貼出邊界</h3><p>紅線是場景的邊界，也是鏡頭與投影機對準的範圍。</p></figcaption></figure>
+        <div class="conn" data-a="wipe" data-w="2"></div>
+        <figure data-a="blur"><img src="img/space-after.jpg" alt="搭建完成的生活角落"><figcaption><h3><b>AFTER</b>1:1 的生活角落</h3><p>黑布圍出邊界，咖啡色布幕當背景。13 個物件：畫、音響、椅子、毯子、蘑菇燈、聖誕樹、書。</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="4" class="slide">
+    <h2 class="title" data-a="up">測量與搭建</h2>
+    <div class="body" style="top:226px">
+      <div class="msr">
+        <figure data-a="blur" data-w="2"><img src="img/space-measure.jpg" alt="用手機量測牆面"><figcaption>用手機量測：牆寬 2.38 m、高 2.17 m、側牆 58 cm</figcaption></figure>
+        <div class="flow23">
+          <div class="fs" data-a="up" data-w="1.2"><b>01</b><h4>量測牆面</h4><p>先知道牆面的實際尺寸，才能決定場景範圍和機器要擺多遠</p></div>
+          <div class="fs" data-a="up" data-w="1.2"><b>02</b><h4>貼線、掛布、擺物件</h4><p>地面紅線定位；黑布與咖啡色布幕遮掉教室原本的牆</p></div>
+          <div class="fs" data-a="up" data-w="1.2"><b>03</b><h4>鏡頭與投影機都側放</h4><p>搭好的場景是直向的。投影機橫放時上下只照得到一半，側放後才涵蓋整個場景</p></div>
+          <div class="fs" data-a="up" data-w="1.2"><b>04</b><h4>自動對位</h4><p>投影機打出一格白點，鏡頭找出每個點的位置，算出兩者的對應；正式呈現當天誤差約 6.5 像素</p></div>
+          <div class="fs" data-a="up" data-w="1.2"><b>05</b><h4>圈選並命名物件</h4><p>在定格的場景照上塗出每個物件的範圍；布幕的範圍扣掉牆上的畫，避免一起亮</p></div>
+          <div class="fs end" data-a="up" data-w="1.2"><b>06</b><h4>現場才發現的事</h4><p>對位要在全暗、黑幕拉開時做，白點才打得到實景；機器收起來再放回去就要重新校正</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="4" class="slide">
+    <h2 class="title" data-a="up">Prototype：在房間裡走完一次流程 <span class="mute">Dec. 13</span></h2>
+    <div class="body" style="top:226px">
+      <div class="proto">
+        <div class="vid full" data-a="blur" data-w="3"><video src="img/proto-1213.mp4" muted loop playsinline preload="metadata"></video></div>
+        <div class="pnote">
+          <div class="pn" data-a="up" data-w="2"><h4>影片內容</h4><p>掃描場景 → 命名物件 → 開燈描述場景 → 蓋黑布 → 口述記得的部分並用雷射筆塗出</p></div>
+          <div class="pn" data-a="up" data-w="2"><h4>確認了什麼</h4><p>講出「月曆」時，只會刮出月曆的範圍：物件按鈕 ∩ 雷射塗到的地方</p></div>
+          <div class="pn" data-a="up"><h4>之後改的</h4><p>筆畫只算進「當下開著的物件」：刮 A 時順便塗到 B 不算，按下 B 要重新刮</p><p>加入旁白、cue 按鈕與背景音樂，整場由操作者走 cue</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="4" class="slide">
+    <h2 class="title" data-a="up">正式呈現 <span class="mute">Dec. 21</span></h2>
+    <div class="body" style="top:226px">
+      <div class="plog show">
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/show-1.jpg" alt="開燈，參與者看場景"><div class="in"><h4><b>01</b>看</h4><p>開著燈，參與者先看這個角落。</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/show-2.jpg" alt="熄燈後黑幕蓋上，只有綠色雷射光點"><div class="in"><h4><b>02</b>熄燈、蓋上黑幕</h4><p>場景被遮住。參與者說出他記得的物件，手上只有一支綠色雷射筆。</p></div></div>
+        <div class="pl" data-a="up" data-w="1.5"><img src="img/show-3.jpg" alt="黑幕上被刮出的輪廓"><div class="in"><h4><b>03</b>刮</h4><p>說得出名字、而且光掃到的位置，輪廓才會出現。沒說到、沒指對的地方保持黑暗。</p></div></div>
+        <div class="pl final" data-a="up" data-w="1.5"><img src="img/show-4.jpg" alt="黑幕拉開，輪廓疊回實物"><div class="in"><h4><b>04</b>揭幕</h4><p>黑幕拉開，刮出的輪廓疊回真實物件上。亮的是記得的，暗的是沒記得的。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="4" class="slide">
+    <h2 class="title" data-a="up">呈現紀錄 <span class="mute">62 秒精華</span></h2>
+    <div class="body" style="top:226px">
+      <div class="proto">
+        <div class="vid full" data-a="blur" data-w="3"><video src="img/show-1221.mp4" muted loop playsinline preload="metadata"></video></div>
+        <div class="pnote">
+          <div class="pn" data-a="up" data-w="2"><h4>現場</h4><p>旁白引導參與者，操作者依 cue 表推進；背景音樂獨立一軌，不受 cue 影響</p></div>
+          <div class="pn" data-a="up" data-w="2"><h4>揭幕之後</h4><p>刮出的結果留在實物上，同一台投影機在場景中段播放尾聲簡報，說明作品的由來</p></div>
+          <div class="pn" data-a="up"><h4>限制</h4><p>投影機亮度有限，必須全暗；有前後深度的物件，對位會有偏差</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-topic="4" class="slide" data-together>
+    <h2 class="title" data-a="up">研究基礎與出處</h2>
+    <div class="body" style="top:214px">
+      <div class="basis">
+        <div>
+          <div class="bk" data-a="up"><h4>研究基礎</h4><p>本作品建立在 Bainbridge、Pounder、Eardley 與 Baker（2021）的研究之上。該研究請 61 位心盲者與 52 位對照者看三張室內照片後憑記憶畫出，發現心盲者畫出的物件較少，但物件的空間位置同樣準確。第一作者 Wilma Bainbridge 現主持芝加哥大學 Brain Bridge Lab。</p></div>
+          <div class="bk" data-a="up"><h4>沿用</h4><p>「先看一個場景，再憑記憶重現」的作業結構；以物件為單位判斷記得與否；把「記得是什麼」和「記得在哪裡」分開看。</p></div>
+          <div class="bk" data-a="up"><h4>我改變的</h4><p>照片 → 1:1 實體空間；畫圖 → 說出名稱並用雷射筆刮開；線上評分 → 現場直接對照實景；比較兩組人 → 每位參與者檢視自己。</p></div>
+          <div class="bk" data-a="up"><h4>聲明</h4><p>這是藝術創作上的轉化，不是該研究的重現（replication）或延伸實驗。現場沒有收集或分析資料，結果不構成科學結論。作品與原作者及其實驗室沒有合作或背書關係。</p></div>
+        </div>
+        <div>
+          <div class="bk" data-a="up"><h4>REFERENCES</h4>
+            <ul class="refs">
+              <li>Bainbridge, W. A., Pounder, Z., Eardley, A. F., &amp; Baker, C. I. (2021). Quantifying aphantasia through drawing: Those without visual imagery show deficits in object but not spatial memory. <i>Cortex, 135</i>, 159–172. <span>https://doi.org/10.1016/j.cortex.2020.11.014</span></li>
+              <li>Zeman, A., Dewar, M., &amp; Della Sala, S. (2015). Lives without imagery – Congenital aphantasia. <i>Cortex, 73</i>, 378–380. <span>https://doi.org/10.1016/j.cortex.2015.05.019</span></li>
+              <li>Dance, C. J., Ipser, A., &amp; Simner, J. (2022). The prevalence of aphantasia (imagery weakness) in the general population. <i>Consciousness and Cognition, 97</i>, 103243. <span>https://doi.org/10.1016/j.concog.2021.103243</span></li>
+            </ul>
+          </div>
+          <div class="bk" data-a="up"><h4>資料與圖像</h4><p>簡報中的三張室內照片與物件標註，取自 Bainbridge 等人公開於 OSF 的資料（<span class="mute">osf.io/cahyd</span>）；受試者回饋轉述自論文。著作權屬原作者，此處僅為說明與評論而引用。其餘照片與影片為作者拍攝。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide">
     <div class="thanks"><h1 data-split>Thank you</h1></div>
   </section>
 
-  <nav id="nav"><span>00　起源</span><span>01　關於心盲</span><span>02　重要心盲實驗</span><span>04　作品形式</span></nav>
+  <nav id="nav"><span>00　起源</span><span>01　關於心盲</span><span>02　重要心盲實驗</span><span>04　作品形式</span><span>05　正式呈現</span></nav>
   <div id="hint">← → 換頁　F 全螢幕</div>
   <div id="num"></div>
   <div id="bar"></div>
