@@ -13,6 +13,7 @@
 | 項目 | 狀態 |
 |---|---|
 | 作品 | 已完成，2026-12-21 正式呈現（NYCU 應用藝術研究所「實驗媒體藝術與設計」期末） |
+| 一頁式介紹 | 往下捲就能看完，手機也能讀：<https://blind-description.vercel.app/about/> |
 | 簡報 | 完整版，共 34 頁，線上版：<https://blind-description.vercel.app> |
 | 系統 | TouchDesigner：投影機與鏡頭自動對位、雷射筆追蹤、逐物件刮開 |
 | 最後更新 | 2026-12-31 |

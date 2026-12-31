@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盲描 Blind Description｜作品介紹</title>
+<style>
+:root{--bg:#14121A;--card:#221F2C;--line:#3B3649;--ink:#EFE9DC;--mute:#A39DB3;--lime:#4FE3FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:17px}
+img,video{display:block;width:100%;border-radius:10px;border:1px solid var(--line);background:#000}
+a{color:var(--lime)}
+nav{position:sticky;top:0;z-index:5;background:rgba(20,18,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:22px;padding:12px 28px;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none}
+nav a:hover,nav a.deck{color:var(--lime)}
+nav a.deck{margin-left:auto}
+.hero{position:relative;min-height:min(78vh,700px);display:flex;align-items:flex-end;background:#000 url(../img/show-4.jpg) 60% center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,26,.2) 25%,rgba(20,18,26,.97) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1120px;margin:0 auto;width:100%;padding:0 28px 56px}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:.02em;line-height:1.1;font-family:"Helvetica Neue",Arial,"PingFang TC",sans-serif}
+.hero h1 span{display:block;font-size:.45em;letter-spacing:.3em;font-weight:600;margin-top:12px}
+.hero p{color:var(--mute);margin-top:16px;font-size:17px}
+.hero .tag{color:var(--lime);letter-spacing:.2em;font-size:14px;margin-bottom:14px}
+section{max-width:1120px;margin:0 auto;padding:76px 28px 0}
+h2{font-size:34px;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+h2 small{display:block;color:var(--lime);font-size:14px;letter-spacing:.2em;font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.lead{color:var(--mute);max-width:820px;margin-bottom:28px}
+.quote{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.5;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+figure figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;line-height:1.6}
+figure figcaption b{color:var(--ink);font-weight:600}
+.tall img{aspect-ratio:3/4;object-fit:cover}
+.sq img{aspect-ratio:4/3;object-fit:cover;object-position:62% 50%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.card p{color:var(--mute);font-size:15.5px}
+.num{counter-reset:s}
+.num .card{counter-increment:s}
+.num .card::before{content:"0" counter(s);display:block;color:var(--lime);font-weight:800;font-size:26px;font-family:"Helvetica Neue",Arial,sans-serif;margin-bottom:6px}
+.stat b{display:block;color:var(--lime);font-size:40px;font-weight:800;line-height:1.2;font-family:"Helvetica Neue",Arial,sans-serif}
+.refs li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute);word-break:break-word}
+.refs li:first-child{border-top:0}
+.credit{font-size:13.5px;color:var(--mute);margin-top:10px}
+.mt{margin-top:22px}
+.btn{display:inline-block;margin-top:18px;padding:10px 20px;border:1px solid var(--lime);border-radius:999px;text-decoration:none;font-size:15px}
+footer{max-width:1120px;margin:80px auto 0;padding:26px 28px 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media (max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}.tall img{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div class="tag">TOUCHDESIGNER ・ 投影對位 ・ 雷射筆互動裝置</div>
+    <h1>BLIND DESCRIPTION<span>盲描</span></h1>
+    <p>林耘安｜國立陽明交通大學 應用藝術研究所 碩一甲組｜「實驗媒體藝術與設計」期末作品，2026 年 12 月 21 日呈現</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#about">作品簡述</a><a href="#origin">起源</a><a href="#flow">體驗流程</a><a href="#space">空間 Before / After</a><a href="#build">測量與搭建</a><a href="#proto">Prototype</a><a href="#video">現場紀錄</a><a href="#refs">研究基礎與出處</a><a class="deck" href="../">完整簡報 →</a>
+</nav>
+
+<section id="about">
+  <h2><small>ABOUT</small>作品簡述</h2>
+  <p class="quote">「所以你腦中有畫面？」</p>
+  <p class="lead">這是一位心盲（aphantasia）的朋友在聊天時反問我的話。《盲描》把這個問題交給參與者：先看一個真實尺度的生活角落，熄燈、蓋上黑幕之後，憑記憶用雷射筆把它「刮」出來。黑幕拉開，刮出的輪廓疊回實物上，亮的是記得的，暗的是沒記得的。</p>
+  <div class="g3">
+    <div class="card stat"><b>1:1</b><h3>真實尺度的角落</h3><p>不是照片或螢幕，是站在面前的實體空間。</p></div>
+    <div class="card stat"><b>13</b><h3>個物件</h3><p>畫、音響、椅子、毯子、蘑菇燈、聖誕樹、書。</p></div>
+    <div class="card stat"><b>1</b><h3>支綠光雷射筆</h3><p>只能指出位置，畫不出影像。能出現什麼，取決於記得什麼。</p></div>
+  </div>
+</section>
+
+<section id="origin">
+  <h2><small>ORIGIN</small>起源：心盲與一個畫圖實驗</h2>
+  <p class="lead">心盲指一個人無法在腦中形成視覺心像，2015 年才被正式命名，估計約 1–4% 的人有此現象。2021 年，Bainbridge 等人請 61 位心盲者與 52 位對照者看三張室內照片後憑記憶畫出來，發現心盲者畫出的物件較少，但物件的位置同樣準確。</p>
+  <div class="g3">
+    <figure><img src="../img/kitchen.jpg" alt="實驗用的廚房照片"></figure>
+    <figure><img src="../img/living.jpg" alt="實驗用的客廳照片"></figure>
+    <figure><img src="../img/bedroom.jpg" alt="實驗用的臥室照片"></figure>
+  </div>
+  <p class="credit">照片：Bainbridge, Pounder, Eardley &amp; Baker (2021) 的實驗刺激，取自作者公開於 OSF 的資料（osf.io/cahyd）。</p>
+  <div class="g3 mt">
+    <div class="card"><h3>原本：呈現數據</h3><p>把研究的統計結果做成 1:50 的劇場模型。</p></div>
+    <div class="card"><h3>第一次轉向：模擬心盲</h3><p>改成 1:1 的生活角落，讓觀眾經歷「知道，但看不到」。</p></div>
+    <div class="card" style="border-color:var(--lime)"><h3>第二次轉向：察覺自己的遺忘</h3><p>不再模擬他人的經驗。參與者對照實景，看見自己的心像遺落了多少。</p></div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2><small>EXPERIENCE</small>體驗流程</h2>
+  <div class="g4 sq num">
+    <div class="card"><h3>看</h3><p>開著燈，參與者先看這個角落。</p><img class="mt" src="../img/show-1.jpg" alt="開燈看場景"></div>
+    <div class="card"><h3>熄燈、蓋上黑幕</h3><p>場景被遮住，手上只有一支綠色雷射筆。</p><img class="mt" src="../img/show-2.jpg" alt="黑幕與綠色雷射光點"></div>
+    <div class="card"><h3>刮</h3><p>說得出名字、而且光掃到的位置，輪廓才會出現。</p><img class="mt" src="../img/show-3.jpg" alt="黑幕上刮出的輪廓"></div>
+    <div class="card" style="border-color:var(--lime)"><h3>揭幕</h3><p>黑幕拉開，輪廓疊回真實物件上。</p><img class="mt" src="../img/show-4.jpg" alt="輪廓疊回實物"></div>
+  </div>
+</section>
+
+<section id="space">
+  <h2><small>SPACE</small>空間：Before → After</h2>
+  <p class="lead">場地是教室裡一面木格柵牆。先在地上貼出範圍，再用黑布與咖啡色布幕把它變成一個生活角落。</p>
+  <div class="g3 tall">
+    <figure><img src="../img/space-before-1.jpg" alt="空的教室角落，在地上貼紅色膠帶"><figcaption><b>Before。</b>選定的角落，用紅色膠帶貼出場景範圍。</figcaption></figure>
+    <figure><img src="../img/space-before-2.jpg" alt="貼出地面標線"><figcaption><b>Before。</b>紅線是場景的邊界，也是鏡頭與投影機對準的範圍。</figcaption></figure>
+    <figure><img src="../img/space-after.jpg" alt="搭建完成的生活角落"><figcaption><b>After。</b>搭建完成的 1:1 生活角落。</figcaption></figure>
+  </div>
+</section>
+
+<section id="build">
+  <h2><small>SET-UP</small>測量與搭建</h2>
+  <div class="g2">
+    <figure><img src="../img/space-measure.jpg" alt="用手機量測牆面"><figcaption>用手機量測：牆寬 2.38 m、高 2.17 m、側牆 58 cm。</figcaption></figure>
+    <div class="num" style="display:grid;gap:14px;align-content:start">
+      <div class="card"><h3>量測、貼線、掛布、擺物件</h3><p>先知道牆面的實際尺寸，才能決定場景範圍和機器要擺多遠。</p></div>
+      <div class="card"><h3>鏡頭與投影機都側放</h3><p>場景是直向的。投影機橫放時上下只照得到一半，側放後才涵蓋整個場景。</p></div>
+      <div class="card"><h3>自動對位</h3><p>投影機打出一格白點，鏡頭找出每個點的位置，算出兩者的對應，讓投影 1:1 貼合實景。呈現當天誤差約 6.5 像素。</p></div>
+      <div class="card"><h3>圈選並命名物件</h3><p>在定格的場景照上塗出每個物件的範圍。筆畫只算進「當下開著的物件」。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proto">
+  <h2><small>PROTOTYPE</small>在房間裡走完一次流程</h2>
+  <p class="lead">12 月 13 日的測試：掃描場景、命名物件、開燈描述、蓋黑布、口述記得的部分並用雷射筆塗出。確認了講出「月曆」時，只會刮出月曆的範圍。</p>
+  <video src="../img/proto-1213.mp4" controls muted loop playsinline preload="metadata"></video>
+  <p class="credit">顯影方式前後改了十多版，完整的修改記錄在<a href="../#21">簡報的 Prototype 記錄</a>。</p>
+</section>
+
+<section id="video">
+  <h2><small>DOCUMENTATION</small>現場紀錄</h2>
+  <p class="lead">12 月 21 日正式呈現，62 秒精華，無聲。</p>
+  <video src="../img/show-1221.mp4" controls muted loop playsinline preload="metadata" poster="../img/show-4.jpg"></video>
+  <div class="card mt"><h3>限制</h3><p>投影機亮度有限，必須全暗；有前後深度的物件，對位會有偏差；機器收起來再放回去就要重新校正。</p></div>
+</section>
+
+<section id="refs">
+  <h2><small>REFERENCES</small>研究基礎與出處</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>研究基礎</h3>
+      <p>本作品建立在 Bainbridge、Pounder、Eardley 與 Baker（2021）的研究之上。第一作者 Wilma Bainbridge 現主持芝加哥大學 Brain Bridge Lab。</p>
+      <h3 class="mt">沿用</h3>
+      <p>「先看一個場景，再憑記憶重現」的作業結構；以物件為單位判斷記得與否。</p>
+      <h3 class="mt">我改變的</h3>
+      <p>照片 → 1:1 實體空間；畫圖 → 說出名稱並用雷射筆刮開；線上評分 → 現場直接對照實景；比較兩組人 → 每位參與者檢視自己。</p>
+      <h3 class="mt">聲明</h3>
+      <p>這是藝術創作上的轉化，不是該研究的重現（replication）或延伸實驗。現場沒有收集或分析資料，結果不構成科學結論。作品與原作者及其實驗室沒有合作或背書關係。</p>
+    </div>
+    <div class="card">
+      <h3>參考資料</h3>
+      <ul class="refs">
+        <li>Bainbridge, W. A., Pounder, Z., Eardley, A. F., &amp; Baker, C. I. (2021). Quantifying aphantasia through drawing: Those without visual imagery show deficits in object but not spatial memory. <i>Cortex, 135</i>, 159–172. https://doi.org/10.1016/j.cortex.2020.11.014</li>
+        <li>Zeman, A., Dewar, M., &amp; Della Sala, S. (2015). Lives without imagery – Congenital aphantasia. <i>Cortex, 73</i>, 378–380. https://doi.org/10.1016/j.cortex.2015.05.019</li>
+        <li>Dance, C. J., Ipser, A., &amp; Simner, J. (2022). The prevalence of aphantasia (imagery weakness) in the general population. <i>Consciousness and Cognition, 97</i>, 103243. https://doi.org/10.1016/j.concog.2021.103243</li>
+      </ul>
+      <a class="btn" href="../">看完整簡報（34 頁）→</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 林耘安。三張室內照片的著作權屬原作者，此處僅為說明與評論而引用；其餘照片與影片為作者拍攝。</footer>
+
+</body>
+</html>
